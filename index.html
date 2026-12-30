@@ -332,6 +332,80 @@
       overflow-wrap: anywhere;
     }
 
+    .vocab-example-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .vocab-example-row .vocab-example {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+    }
+
+    /* ---------- Pronunciation buttons ---------- */
+    .vocab-say {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: none;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 8px;
+      border: 1px solid rgba(47, 93, 80, 0.2);
+      border-radius: 999px;
+      background: rgba(47, 93, 80, 0.06);
+      color: var(--forest);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .vocab-say:hover {
+      background: rgba(47, 93, 80, 0.12);
+      border-color: rgba(47, 93, 80, 0.34);
+    }
+
+    .vocab-say:active { transform: scale(0.96); }
+
+    .vocab-say svg { display: block; flex: none; }
+
+    .vocab-say-word {
+      align-self: center;
+      width: 36px;
+      padding: 0;
+    }
+
+    .vocab-say-example {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 12px 0 10px;
+    }
+
+    .vocab-say.is-speaking {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -6px rgba(47, 93, 80, 0.55);
+    }
+
+    .vocab-say.is-speaking .say-wave { animation: say-wave-pulse 0.9s ease-in-out infinite; }
+    .vocab-say.is-speaking .say-wave-2 { animation-delay: 0.18s; }
+
+    @keyframes say-wave-pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
     .vocab-past {
       margin-top: 18px;
       padding-top: 14px;
@@ -1078,6 +1152,8 @@
       .vocab-word { padding: 14px 15px; }
       .vocab-term { font-size: 1.08rem; }
       .vocab-example { font-size: 0.86rem; }
+      .vocab-example-row { gap: 8px; }
+      .vocab-say-example { font-size: 0.74rem; padding: 0 10px 0 8px; }
     }
 
     /* Two-row header so the longer greeting wordmark never crowds the nav. */
@@ -1433,6 +1509,126 @@
 
       var weekdays = ['일', '월', '화', '수', '목', '금', '토'];
 
+      // English pronunciation via the browser's built-in Web Speech API
+      var synth = window.speechSynthesis;
+      var Utterance = window.SpeechSynthesisUtterance;
+      var speechOk = !!(synth && Utterance && typeof synth.speak === 'function');
+      var speakSeq = 0;
+      var activeSayBtn = null;
+
+      var SPEAKER_SVG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.6h3.1L11.8 5.7v12.6L7.1 14.4H4z" fill="currentColor" stroke="none"/><path class="say-wave" d="M14.9 9.2a4 4 0 0 1 0 5.6"/><path class="say-wave say-wave-2" d="M17.4 6.7a7.4 7.4 0 0 1 0 10.6"/></svg>';
+
+      function scoreEnglishVoice(v) {
+        var lang = String((v && v.lang) || '').replace('_', '-');
+        if (!/^en/i.test(lang)) return 0;
+        var score = 1;
+        if (/^en-US$/i.test(lang)) score += 4;
+        else score += 1;
+        if (v.default) score += 1;
+        if (v.localService) score += 1;
+        if (/google us english|samantha|natural|neural/i.test(String(v.name || ''))) score += 1;
+        return score;
+      }
+
+      function pickEnglishVoice() {
+        if (!speechOk) return null;
+        var voices;
+        try { voices = synth.getVoices() || []; } catch (err) { voices = []; }
+        var best = null, bestScore = 0;
+        for (var i = 0; i < voices.length; i++) {
+          var s = scoreEnglishVoice(voices[i]);
+          if (s > bestScore) { best = voices[i]; bestScore = s; }
+        }
+        return best;
+      }
+
+      function clearSpeaking(btn) {
+        if (!btn) return;
+        btn.classList.remove('is-speaking');
+        btn.setAttribute('aria-pressed', 'false');
+      }
+
+      function setSpeaking(btn) {
+        if (activeSayBtn && activeSayBtn !== btn) clearSpeaking(activeSayBtn);
+        activeSayBtn = btn;
+        if (!btn) return;
+        btn.classList.add('is-speaking');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+
+      function speakText(text, rate, btn) {
+        if (!speechOk || !text) return;
+        speakSeq += 1;
+        var seq = speakSeq;
+        var busy = false;
+        try { busy = synth.speaking || synth.pending; } catch (err) { busy = false; }
+        try { synth.cancel(); } catch (err) {}
+        clearSpeaking(activeSayBtn);
+        activeSayBtn = null;
+
+        var run = function () {
+          if (seq !== speakSeq) return;
+          try {
+            var utter = new Utterance(text);
+            utter.lang = 'en-US';
+            var voice = pickEnglishVoice();
+            if (voice) utter.voice = voice;
+            utter.rate = rate;
+            utter.pitch = 1;
+            utter.volume = 1;
+            var guard = 0;
+            var finish = function () {
+              if (seq !== speakSeq) return;
+              if (guard) { window.clearTimeout(guard); guard = 0; }
+              clearSpeaking(btn);
+              if (activeSayBtn === btn) activeSayBtn = null;
+            };
+            utter.onstart = function () { if (seq === speakSeq) setSpeaking(btn); };
+            utter.onend = finish;
+            utter.onerror = finish;
+            setSpeaking(btn);
+            synth.speak(utter);
+            // If the browser silently blocks playback, do not leave the button lit.
+            guard = window.setTimeout(function () {
+              guard = 0;
+              if (seq !== speakSeq) return;
+              if (!synth.speaking && !synth.pending) finish();
+            }, 2000);
+          } catch (err) {
+            clearSpeaking(btn);
+            if (activeSayBtn === btn) activeSayBtn = null;
+          }
+        };
+
+        // Chrome ignores a speak() issued right after cancel(); give it a tick.
+        if (busy) window.setTimeout(run, 60);
+        else run();
+      }
+
+      function buildSayButton(text, opts) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vocab-say ' + (opts.example ? 'vocab-say-example' : 'vocab-say-word');
+        btn.setAttribute('aria-pressed', 'false');
+        btn.setAttribute('aria-label', opts.label);
+        btn.setAttribute('title', opts.title || opts.label);
+        btn.innerHTML = SPEAKER_SVG + (opts.text ? '<span>' + opts.text + '</span>' : '');
+        btn.addEventListener('click', function () {
+          speakText(text, opts.rate, btn);
+        });
+        return btn;
+      }
+
+      if (speechOk) {
+        try { synth.getVoices(); } catch (err) {}
+        if (typeof synth.addEventListener === 'function') {
+          synth.addEventListener('voiceschanged', function () { pickEnglishVoice(); });
+        }
+        window.addEventListener('pagehide', function () {
+          try { synth.cancel(); } catch (err) {}
+        });
+      }
+
       function formatVocabDate(dateStr) {
         var parts = String(dateStr || '').split('-');
         if (parts.length !== 3) return String(dateStr || '');
@@ -1455,6 +1651,14 @@
         term.textContent = w.word || '';
         top.appendChild(term);
 
+        if (speechOk && w.word) {
+          top.appendChild(buildSayButton(w.word, {
+            label: w.word + ' 발음 듣기',
+            title: '영어 발음 듣기',
+            rate: 0.9
+          }));
+        }
+
         if (w.phonetic) {
           var ph = document.createElement('span');
           ph.className = 'vocab-phonetic';
@@ -1476,11 +1680,24 @@
           li.appendChild(meaning);
         }
         if (w.example) {
+          var exampleRow = document.createElement('div');
+          exampleRow.className = 'vocab-example-row';
+
           var example = document.createElement('p');
           example.className = 'vocab-example';
           example.setAttribute('lang', 'en');
           example.textContent = w.example;
-          li.appendChild(example);
+          exampleRow.appendChild(example);
+
+          if (speechOk) {
+            exampleRow.appendChild(buildSayButton(w.example, {
+              example: true,
+              text: '예문 듣기',
+              label: '예문 듣기',
+              rate: 0.92
+            }));
+          }
+          li.appendChild(exampleRow);
         }
         return li;
       }
