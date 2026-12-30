@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>장관수 — 라이프 노트</title>
+  <meta name="description" content="일상 속 골프 기록, 관심 있는 경제·기술 메모, 그리고 기억하고 싶은 영어 표현을 차분히 모아 두는 개인 노트입니다." />
+  <meta name="theme-color" content="#F8F7F4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F5D50'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23F8F7F4' font-family='Georgia,serif'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F8F7F4;
+      --card: #FFFFFF;
+      --line: #E6E2D8;
+      --line-soft: #EFECE4;
+      --ink: #1F2421;
+      --ink-soft: #4C5651;
+      --muted: #5F6862;
+      --muted-2: #6A736D;
+      --forest: #2F5D50;
+      --forest-deep: #264C42;
+      --gold: #B08D57;
+      --gold-text: #6F5B3E;
+      --font-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-serif: "Gowun Batang", "Noto Serif KR", "Noto Serif CJK KR", Georgia, "Times New Roman", serif;
+      --shadow-card: 0 1px 2px rgba(31, 36, 33, 0.04), 0 10px 24px -18px rgba(31, 36, 33, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(900px 460px at 12% -8%, rgba(176, 141, 87, 0.10), transparent 62%),
+        radial-gradient(760px 420px at 96% 2%, rgba(47, 93, 80, 0.07), transparent 60%);
+      background-repeat: no-repeat;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: rgba(47, 93, 80, 0.18); color: var(--ink); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1188px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 24px);
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 247, 244, 0.82);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 68px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand-dot { color: var(--gold); margin-left: 1px; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.6vw, 32px);
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      padding: 8px 2px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-link:hover { color: var(--forest); }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after { transform: scaleX(1); }
+
+    /* ---------- Shared type ---------- */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--gold-text);
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .eyebrow-dot {
+      display: inline-block;
+      flex: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .eyebrow-sep { color: var(--gold); letter-spacing: 0; opacity: 0.85; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(56px, 9vw, 112px) 0 clamp(44px, 6vw, 72px); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: clamp(32px, 6vw, 80px);
+    }
+
+    .hero-main { max-width: 720px; }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(2.15rem, 5vw, 3.45rem);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 26px;
+      word-break: keep-all;
+    }
+
+    .hero-lead {
+      margin: 0 0 32px;
+      max-width: 600px;
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      line-height: 1.9;
+      color: var(--ink-soft);
+      word-break: keep-all;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(47, 93, 80, 0.07);
+      border: 1px solid rgba(47, 93, 80, 0.16);
+      color: var(--forest);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex: none;
+    }
+
+    .hero-aside {
+      min-width: 220px;
+      padding: 0 0 8px 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .aside-label {
+      margin: 0 0 12px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--muted-2);
+    }
+
+    .aside-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      word-break: keep-all;
+    }
+
+    /* ---------- Archive ---------- */
+    .archive { padding: 0 0 clamp(56px, 7vw, 88px); }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading .eyebrow { margin-bottom: 12px; }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.6rem, 2.7vw, 2.15rem);
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 5px;
+      background: #F1EFE9;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover { color: var(--forest); }
+
+    .filter-btn.is-active {
+      background: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px -8px rgba(47, 93, 80, 0.65);
+    }
+
+    .archive-note {
+      margin: 0 0 26px;
+      font-size: 0.85rem;
+      color: var(--muted-2);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .note-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 2px;
+      white-space: nowrap;
+    }
+
+    .archive-note .dot-sep { color: var(--gold); }
+    #result-count { color: var(--ink-soft); font-weight: 500; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 24px 20px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      scroll-margin-top: 92px;
+      transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .card[hidden] { display: none; }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--forest), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #DCD6C8;
+      box-shadow: 0 18px 36px -24px rgba(31, 36, 33, 0.38);
+    }
+
+    .card:hover::before { transform: scaleX(1); }
+
+    .card.card-enter { animation: cardIn 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.85;
+    }
+
+    .badge-golf { background: rgba(47, 93, 80, 0.08); color: var(--forest); }
+    .badge-notes { background: rgba(176, 141, 87, 0.14); color: #7A5E33; }
+    .badge-english { background: #EFEDE7; color: #454E49; }
+
+    .sample-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #FAF8F3;
+      color: #77705F;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.22rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .card-excerpt {
+      flex: 1;
+      margin: 0 0 22px;
+      font-size: 0.94rem;
+      line-height: 1.8;
+      color: var(--muted);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 0.8rem;
+      color: var(--muted-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-cat-en {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7C6F55;
+    }
+
+    /* ---------- Now strip ---------- */
+    .now { padding: 0 0 clamp(56px, 7vw, 88px); }
+
+    .now-card {
+      padding: clamp(28px, 4vw, 46px);
+      border-radius: 22px;
+      color: #F8F7F4;
+      background:
+        radial-gradient(620px 320px at 88% -10%, rgba(176, 141, 87, 0.32), transparent 70%),
+        linear-gradient(140deg, #336357 0%, var(--forest) 45%, var(--forest-deep) 100%);
+      box-shadow: 0 26px 50px -32px rgba(31, 60, 51, 0.55);
+    }
+
+    .now-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 32px;
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(248, 247, 244, 0.16);
+    }
+
+    .eyebrow-light { color: #E7D3AC; margin-bottom: 12px; }
+    .eyebrow-dot-gold { background: #E0C08A; }
+
+    .now-title {
+      color: #FBF9F4;
+      font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+      margin: 0;
+    }
+
+    .now-lead {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: rgba(248, 247, 244, 0.8);
+      word-break: keep-all;
+    }
+
+    .now-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .now-item {
+      padding: 2px clamp(18px, 2.4vw, 30px);
+      border-left: 1px solid rgba(248, 247, 244, 0.18);
+    }
+
+    .now-item:first-child { padding-left: 0; border-left: 0; }
+    .now-item:last-child { padding-right: 0; }
+
+    .now-num {
+      display: block;
+      margin-bottom: 10px;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #E3CA9B;
+    }
+
+    .now-item-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: #FBF9F4;
+      word-break: keep-all;
+    }
+
+    .now-item-text {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: rgba(248, 247, 244, 0.82);
+      word-break: keep-all;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 36px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--ink-soft);
+    }
+
+    .footer-note {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      color: var(--muted-2);
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 2px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-link:hover { color: var(--forest); border-bottom-color: var(--gold); }
+    .footer-link svg { flex: none; }
+    .footer-handle { margin-left: 2px; font-weight: 400; color: var(--muted-2); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-aside { display: none; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .now-card { padding: 26px 22px; border-radius: 18px; }
+      .now-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 22px;
+        padding-bottom: 20px;
+      }
+      .now-list { grid-template-columns: 1fr; }
+      .now-item {
+        padding: 16px 0;
+        border-left: 0;
+        border-top: 1px solid rgba(248, 247, 244, 0.16);
+      }
+      .now-item:first-child { padding-top: 0; border-top: 0; }
+      .now-item:last-child { padding-bottom: 0; }
+    }
+
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 76px; }
+      .header-inner { height: 60px; gap: 12px; }
+      .brand { font-size: 1.2rem; }
+      .nav { gap: 16px; }
+      .nav-link { font-size: 0.9rem; padding: 6px 1px; }
+      .hero { padding-top: 44px; padding-bottom: 40px; }
+      .eyebrow { letter-spacing: 0.14em; margin-bottom: 16px; }
+      .hero-title { letter-spacing: -0.025em; margin-bottom: 20px; }
+      .hero-lead { margin-bottom: 26px; }
+      .filter { padding: 4px; gap: 4px; }
+      .filter-btn { padding: 7px 14px; font-size: 0.84rem; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .card { padding: 22px 20px 18px; scroll-margin-top: 80px; }
+      .card-title { font-size: 1.16rem; }
+      .archive-note { margin-bottom: 20px; }
+      .archive-note .dot-sep { display: none; }
+      .note-meta { margin-left: 0; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .footer-note { order: 3; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="장관수, 맨 위로">장관수<span class="brand-dot" aria-hidden="true">.</span></a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="nav-link" href="#about" data-nav="about">소개</a>
+        <a class="nav-link" href="#golf" data-nav="golf">골프</a>
+        <a class="nav-link" href="#notes" data-nav="notes">메모</a>
+        <a class="nav-link" href="#english" data-nav="english">영어</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            PERSONAL ARCHIVE <span class="eyebrow-sep" aria-hidden="true">·</span> 2026
+          </p>
+          <h1 class="hero-title">기록하고,<br />돌아보는 개인 노트</h1>
+          <p class="hero-lead">일상 속 골프 기록, 관심 있는 경제·기술 메모, 그리고 기억하고 싶은 영어 표현을 차분히 모아 두는 공간입니다.</p>
+          <ul class="hero-pills" aria-label="다루는 주제">
+            <li class="pill">골프 노트</li>
+            <li class="pill">경제·시황 메모</li>
+            <li class="pill">영어 한 줄</li>
+          </ul>
+        </div>
+        <aside class="hero-aside">
+          <p class="aside-label">A NOTE ON THIS SPACE</p>
+          <p class="aside-text">작은 기록이 쌓여<br />한 해의 흐름이 됩니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Archive -->
+    <section class="archive" id="archive" aria-labelledby="archive-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-heading">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>ARCHIVE
+            </p>
+            <h2 class="section-title" id="archive-title">최근의 기록</h2>
+          </div>
+          <div class="filter" role="group" aria-label="기록 분류 필터">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" class="filter-btn" data-filter="golf" aria-pressed="false">골프</button>
+            <button type="button" class="filter-btn" data-filter="notes" aria-pressed="false">메모</button>
+            <button type="button" class="filter-btn" data-filter="english" aria-pressed="false">영어</button>
+          </div>
+        </div>
+        <p class="archive-note">아래 기록은 페이지 구성을 보여 드리기 위한 예시 항목입니다. <span class="note-meta"><span class="dot-sep" aria-hidden="true">·</span> <span id="result-count" aria-live="polite">6개의 기록</span></span></p>
+
+        <div class="grid" id="archive-grid">
+
+          <article class="card" id="golf" data-category="golf">
+            <div class="card-top">
+              <span class="badge badge-golf"><span class="badge-dot" aria-hidden="true"></span>골프</span>
+              <span class="sample-tag">예시</span>
+            </div>
+            <h3 class="card-title">겨울 라운딩 체크리스트 &amp; 방한 팁</h3>
+            <p class="card-excerpt">추운 날 필드에 나서기 전, 날씨와 바람부터 확인합니다. 핫팩과 여분 장갑, 따뜻한 차 한 잔을 챙기면 긴 라운딩도 한결 수월해집니다.</p>
+            <div class="card-foot">
+              <time datetime="2026-12-18">2026. 12. 18</time>
+              <span class="card-cat-en">Golf Log</span>
+            </div>
+          </article>
+
+          <article class="card" data-category="golf">
+            <div class="card-top">
+              <span class="badge badge-golf"><span class="badge-dot" aria-hidden="true"></span>골프</span>
+              <span class="sample-tag">예시</span>
+            </div>
+            <h3 class="card-title">스윙 연습 후 메모 — 템포와 그립</h3>
+            <p class="card-excerpt">힘을 빼고 일정한 템포를 유지하는 연습을 했습니다. 그립을 살짝 가볍게 잡은 날 임팩트가 더 안정적으로 느껴졌고, 다음 연습에서도 같은 리듬을 이어 가 보려 합니다.</p>
+            <div class="card-foot">
+              <time datetime="2026-12-09">2026. 12. 09</time>
+              <span class="card-cat-en">Golf Log</span>
+            </div>
+          </article>
+
+          <article class="card" id="notes" data-category="notes">
+            <div class="card-top">
+              <span class="badge badge-notes"><span class="badge-dot" aria-hidden="true"></span>메모</span>
+              <span class="sample-tag">예시</span>
+            </div>
+            <h3 class="card-title">연말 시장 흐름 정리 메모</h3>
+            <p class="card-excerpt">한 해 동안의 금리와 환율 흐름을 큰 줄기로 정리해 둡니다. 새해 초에 다시 읽어 보기 위한 짧은 기록입니다.</p>
+            <div class="card-foot">
+              <time datetime="2026-12-22">2026. 12. 22</time>
+              <span class="card-cat-en">Notes</span>
+            </div>
+          </article>
+
+          <article class="card" data-category="notes">
+            <div class="card-top">
+              <span class="badge badge-notes"><span class="badge-dot" aria-hidden="true"></span>메모</span>
+              <span class="sample-tag">예시</span>
+            </div>
+            <h3 class="card-title">새해에 살펴볼 경제·금값 변수들</h3>
+            <p class="card-excerpt">달러의 방향, 실질금리, 그리고 주요국 중앙은행의 움직임. 금값을 볼 때 함께 확인하면 좋은 세 가지를 적어 둡니다.</p>
+            <div class="card-foot">
+              <time datetime="2026-12-27">2026. 12. 27</time>
+              <span class="card-cat-en">Notes</span>
+            </div>
+          </article>
+
+          <article class="card" id="english" data-category="english">
+            <div class="card-top">
+              <span class="badge badge-english"><span class="badge-dot" aria-hidden="true"></span>영어</span>
+              <span class="sample-tag">예시</span>
+            </div>
+            <h3 class="card-title" lang="en">“a quick golf practice”</h3>
+            <p class="card-excerpt">짧게 시간을 내어 가볍게 연습할 때 쓰는 자연스러운 표현입니다. <span lang="en">“I had a quick golf practice this morning.”</span>처럼 한 문장으로 말해 봅니다.</p>
+            <div class="card-foot">
+              <time datetime="2026-12-20">2026. 12. 20</time>
+              <span class="card-cat-en">English</span>
+            </div>
+          </article>
+
+          <article class="card" data-category="english">
+            <div class="card-top">
+              <span class="badge badge-english"><span class="badge-dot" aria-hidden="true"></span>영어</span>
+              <span class="sample-tag">예시</span>
+            </div>
+            <h3 class="card-title" lang="en">“reply in audio instead of text”</h3>
+            <p class="card-excerpt">문자 대신 음성으로 답한다는 뜻입니다. 메시지를 주고받을 때 자주 쓰는 표현이라 짧게 적어 둡니다.</p>
+            <div class="card-foot">
+              <time datetime="2026-12-11">2026. 12. 11</time>
+              <span class="card-cat-en">English</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Now -->
+    <section class="now" aria-labelledby="now-title">
+      <div class="container">
+        <div class="now-card">
+          <div class="now-head">
+            <div>
+              <p class="eyebrow eyebrow-light">
+                <span class="eyebrow-dot eyebrow-dot-gold" aria-hidden="true"></span>
+                NOW <span class="eyebrow-sep" aria-hidden="true">·</span> 요즘 관심사
+              </p>
+              <h2 class="section-title now-title" id="now-title">요즘 그리고 있는 것들</h2>
+            </div>
+            <p class="now-lead">계절과 함께 천천히 바뀌는 관심사입니다.</p>
+          </div>
+          <ul class="now-list">
+            <li class="now-item">
+              <span class="now-num" aria-hidden="true">01</span>
+              <h3 class="now-item-title">겨울 골프 준비</h3>
+              <p class="now-item-text">방한 장비를 챙기고, 추운 날의 스윙 감각을 짧게 메모해 둡니다.</p>
+            </li>
+            <li class="now-item">
+              <span class="now-num" aria-hidden="true">02</span>
+              <h3 class="now-item-title">새해 독서·메모</h3>
+              <p class="now-item-text">새해에 읽을 책을 고르고, 경제·기술 메모를 정리하는 중입니다.</p>
+            </li>
+            <li class="now-item">
+              <span class="now-num" aria-hidden="true">03</span>
+              <h3 class="now-item-title">매일 영어 한 문장</h3>
+              <p class="now-item-text">실생활에서 바로 쓸 수 있는 표현을 하루 하나씩 적어 봅니다.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Kwansoo Jang</p>
+      <p class="footer-note">Life Notes — 천천히 쌓아 가는 기록</p>
+      <a class="footer-link" href="https://github.com/kwansoojang" target="_blank" rel="noopener noreferrer" aria-label="GitHub @kwansoojang (새 창에서 열기)">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.002 8.002 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub <span class="footer-handle">@kwansoojang</span></span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#archive-grid .card'));
+      var count = document.getElementById('result-count');
+      var categories = ['golf', 'notes', 'english'];
+
+      function applyFilter(filter) {
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var match = filter === 'all' || card.dataset.category === filter;
+          if (match) {
+            card.hidden = false;
+            card.classList.remove('card-enter');
+            void card.offsetWidth;
+            card.classList.add('card-enter');
+            visible += 1;
+          } else {
+            card.hidden = true;
+          }
+        });
+
+        buttons.forEach(function (button) {
+          var active = button.dataset.filter === filter;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        if (count) {
+          count.textContent = visible + '개의 기록';
+        }
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          applyFilter(button.dataset.filter);
+        });
+      });
+
+      // Header category links also filter the archive before the anchor jump.
+      Array.prototype.slice.call(document.querySelectorAll('.nav-link[data-nav]')).forEach(function (link) {
+        var target = link.dataset.nav;
+        if (categories.indexOf(target) === -1) return;
+        link.addEventListener('click', function () {
+          applyFilter(target);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
