@@ -1,6 +1,85 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "entries": [
+    {
+      "date": "2026-12-31",
+      "source": {
+        "title": "Melting glaciers reveal past secrets, including mysterious bodies",
+        "url": "https://edition.cnn.com/2026/12/30/climate/glaciers-melting-bodies-archaeology-discoveries"
+      },
+      "words": [
+        {
+          "word": "engraved",
+          "phonetic": "/ɪnˈɡreɪvd/",
+          "pos": "형용사",
+          "meaning": "(글자·무늬가) 새겨진",
+          "example": "She wore an engraved silver bracelet given by her parents."
+        },
+        {
+          "word": "stark",
+          "phonetic": "/stɑːrk/",
+          "pos": "형용사",
+          "meaning": "뚜렷한, 냉혹한, 극명한",
+          "example": "There was a stark contrast between the quiet village and the busy city."
+        },
+        {
+          "word": "haunting",
+          "phonetic": "/ˈhɔːntɪŋ/",
+          "pos": "형용사",
+          "meaning": "오래 기억에 남는, 잊혀지지 않는",
+          "example": "The documentary left viewers with a haunting reminder of the war."
+        },
+        {
+          "word": "stumble across",
+          "phonetic": "/ˈstʌmbəl əˈkrɔːs/",
+          "pos": "구동사",
+          "meaning": "우연히 발견하다",
+          "example": "While cleaning the attic, I stumbled across my old photo albums."
+        },
+        {
+          "word": "crevasse",
+          "phonetic": "/krəˈvæs/",
+          "pos": "명사",
+          "meaning": "(빙하 등의) 깊은 갈라진 틈, 크레바스",
+          "example": "Climbers use ropes to stay safe when crossing a deep crevasse."
+        },
+        {
+          "word": "wiry",
+          "phonetic": "/ˈwaɪəri/",
+          "pos": "형용사",
+          "meaning": "마르지만 다부진, 강단 있는",
+          "example": "The wiry marathon runner easily kept up with the lead group."
+        },
+        {
+          "word": "unearth",
+          "phonetic": "/ʌnˈɜːrθ/",
+          "pos": "동사",
+          "meaning": "발굴하다, (숨겨진 것을) 밝혀내다",
+          "example": "Researchers hope to unearth more clues about how the ancient town lived."
+        },
+        {
+          "word": "pore over",
+          "phonetic": "/pɔːr ˈoʊvər/",
+          "pos": "구동사",
+          "meaning": "~을 주의 깊게 살펴보다, 골똘히 들여다보다",
+          "example": "The engineer spent hours poring over the blueprints before the meeting."
+        },
+        {
+          "word": "poignant",
+          "phonetic": "/ˈpɔɪnjənt/",
+          "pos": "형용사",
+          "meaning": "가슴 뭉클한, 애잔한",
+          "example": "The speaker shared a poignant story about reuniting with his brother."
+        },
+        {
+          "word": "on borrowed time",
+          "phonetic": "/ɑːn ˈbɑːroʊd taɪm/",
+          "pos": "관용구",
+          "meaning": "얼마 남지 않은 시한부 상태에서, 언제 끝나도 이상하지 않게",
+          "example": "With the roof leaking badly, the old wooden barn is living on borrowed time."
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "source": {
