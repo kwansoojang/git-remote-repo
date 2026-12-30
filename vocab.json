@@ -3,27 +3,80 @@
   "entries": [
     {
       "date": "2026-12-30",
+      "source": {
+        "title": "In 2026, women rewrote the rules of endurance running",
+        "url": "https://www.cnn.com/2026/12/30/sport/women-endurance-running-progress-science-intl-hnk"
+      },
       "words": [
         {
-          "word": "consistency",
-          "phonetic": "/kənˈsɪstənsi/",
-          "pos": "명사",
-          "meaning": "꾸준함, 일관성",
-          "example": "Consistency matters more than perfection when learning English."
+          "word": "belatedly",
+          "phonetic": "/bɪˈleɪtɪdli/",
+          "pos": "부사",
+          "meaning": "뒤늦게, 때늦게",
+          "example": "The new safety rules were introduced belatedly, long after the accident."
         },
         {
-          "word": "catch up",
-          "phonetic": "/kætʃ ʌp/",
+          "word": "testament",
+          "phonetic": "/ˈtestəmənt/",
+          "pos": "명사",
+          "meaning": "증거, 증명",
+          "example": "Her calm response was a testament to years of practice."
+        },
+        {
+          "word": "paradigm shift",
+          "phonetic": "/ˈpærədaɪm ʃɪft/",
+          "pos": "명사구",
+          "meaning": "패러다임 전환, 사고의 대전환",
+          "example": "The discovery caused a paradigm shift in how doctors treat the disease."
+        },
+        {
+          "word": "baselessly",
+          "phonetic": "/ˈbeɪsləsli/",
+          "pos": "부사",
+          "meaning": "근거 없이",
+          "example": "He was baselessly accused of stealing the money."
+        },
+        {
+          "word": "disprove",
+          "phonetic": "/dɪsˈpruːv/",
+          "pos": "동사",
+          "meaning": "반증하다, 틀렸음을 입증하다",
+          "example": "Scientists need strong evidence to disprove the theory."
+        },
+        {
+          "word": "groundbreaking",
+          "phonetic": "/ˈɡraʊndˌbreɪkɪŋ/",
+          "pos": "형용사",
+          "meaning": "획기적인, 선구적인",
+          "example": "The team made a groundbreaking discovery in cancer research."
+        },
+        {
+          "word": "exacting",
+          "phonetic": "/ɪɡˈzæktɪŋ/",
+          "pos": "형용사",
+          "meaning": "엄격한, 까다로운",
+          "example": "The job requires exacting attention to detail."
+        },
+        {
+          "word": "physique",
+          "phonetic": "/fɪˈziːk/",
+          "pos": "명사",
+          "meaning": "체격, 체형",
+          "example": "Regular exercise and good sleep help maintain a healthy physique."
+        },
+        {
+          "word": "stewardship",
+          "phonetic": "/ˈstuːərdʃɪp/",
+          "pos": "명사",
+          "meaning": "(책임 있는) 관리, 보살핌",
+          "example": "The park is protected through careful stewardship by local communities."
+        },
+        {
+          "word": "trickle down",
+          "phonetic": "/ˈtrɪkl daʊn/",
           "pos": "구동사",
-          "meaning": "근황을 나누다, 따라잡다",
-          "example": "Let's catch up over coffee after our morning round."
-        },
-        {
-          "word": "outlook",
-          "phonetic": "/ˈaʊtlʊk/",
-          "pos": "명사",
-          "meaning": "전망, 시각",
-          "example": "The economic outlook for next year looks cautiously optimistic."
+          "meaning": "점차 퍼져 내려가다",
+          "example": "New technology usually trickles down from research labs to everyday products."
         }
       ]
     }

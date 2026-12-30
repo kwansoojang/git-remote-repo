@@ -470,6 +470,214 @@
       color: var(--muted-2);
     }
 
+    /* ---------- Vocabulary source ---------- */
+    .vocab-source { margin: -6px 0 18px; }
+
+    .vocab-source[hidden] { display: none; }
+
+    .vocab-source-link {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      max-width: 100%;
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: rgba(176, 141, 87, 0.09);
+      border: 1px solid rgba(176, 141, 87, 0.24);
+      color: var(--gold-text);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      text-decoration: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .vocab-source-link:hover {
+      background: rgba(176, 141, 87, 0.16);
+      border-color: rgba(176, 141, 87, 0.42);
+    }
+
+    .vocab-source-label {
+      flex: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .vocab-source-title {
+      color: var(--ink-soft);
+      overflow-wrap: anywhere;
+    }
+
+    .vocab-source-arrow { flex: none; }
+
+    /* ---------- My vocabulary ---------- */
+    .my-vocab {
+      margin-top: 22px;
+      padding: clamp(18px, 2.4vw, 24px);
+      background: #FAF8F3;
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+    }
+
+    .my-vocab-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-bottom: 16px;
+    }
+
+    .my-vocab-head .eyebrow { margin-bottom: 8px; }
+
+    .my-vocab-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .my-vocab-note {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--muted-2);
+      word-break: keep-all;
+    }
+
+    .my-vocab-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+    }
+
+    .my-vocab-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .my-vocab-field-example,
+    .my-vocab-actions { grid-column: 1 / -1; }
+
+    .my-vocab-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    .my-vocab-req { color: var(--gold); }
+    .my-vocab-opt { font-weight: 400; color: var(--muted-2); }
+
+    .my-vocab-field input {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #FCFBF8;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .my-vocab-field input::placeholder { color: #9AA29C; }
+
+    .my-vocab-field input:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.12);
+    }
+
+    .my-vocab-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .my-vocab-submit { padding: 10px 20px; font-size: 0.9rem; }
+
+    .my-vocab-error {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #9B3B2E;
+    }
+
+    .my-vocab-list-wrap { margin-top: 18px; }
+
+    .my-vocab-list-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .my-vocab-count {
+      font-weight: 500;
+      color: var(--muted-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .my-vocab-item { background: var(--card); }
+
+    .my-vocab-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.76rem;
+      color: var(--muted-2);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .my-vocab-del {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: none;
+      padding: 4px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted-2);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.4;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .my-vocab-del:hover {
+      color: #9B3B2E;
+      background: rgba(155, 59, 46, 0.07);
+    }
+
     .nav {
       display: flex;
       align-items: center;
@@ -1154,6 +1362,12 @@
       .vocab-example { font-size: 0.86rem; }
       .vocab-example-row { gap: 8px; }
       .vocab-say-example { font-size: 0.74rem; padding: 0 10px 0 8px; }
+      .vocab-source-link { padding: 6px 12px; font-size: 0.78rem; }
+      .my-vocab { padding: 16px 14px; border-radius: 14px; }
+      .my-vocab-form { grid-template-columns: 1fr; padding: 14px; }
+      .my-vocab-field-example,
+      .my-vocab-actions { grid-column: auto; }
+      .my-vocab-submit { width: 100%; }
     }
 
     /* Two-row header so the longer greeting wordmark never crowds the nav. */
@@ -1365,7 +1579,52 @@
             </div>
             <p class="vocab-date" id="vocab-date">2026. 12. 30 (수)</p>
           </div>
+          <p class="vocab-source" id="vocab-source" hidden>
+            <a class="vocab-source-link" id="vocab-source-link" href="#" target="_blank" rel="noopener noreferrer">
+              <span class="vocab-source-label">출처: CNN</span>
+              <span class="vocab-source-title" id="vocab-source-title"></span>
+              <span class="vocab-source-arrow" aria-hidden="true">↗</span>
+            </a>
+          </p>
           <ul class="vocab-list" id="vocab-today" aria-live="polite"></ul>
+
+          <section class="my-vocab" id="my-vocab" aria-labelledby="my-vocab-title">
+            <div class="my-vocab-head">
+              <div>
+                <p class="eyebrow">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>MY VOCABULARY
+                </p>
+                <h4 class="my-vocab-title" id="my-vocab-title">내가 오늘 공부한 단어</h4>
+              </div>
+              <p class="my-vocab-note">내가 입력한 단어는 이 브라우저에만 저장됩니다.</p>
+            </div>
+
+            <form class="my-vocab-form" id="my-vocab-form" novalidate>
+              <div class="my-vocab-field">
+                <label for="my-vocab-word">영단어 / 표현 <span class="my-vocab-req" aria-hidden="true">*</span></label>
+                <input id="my-vocab-word" name="word" type="text" lang="en" autocomplete="off" placeholder="예: resilience" required maxlength="80" />
+              </div>
+              <div class="my-vocab-field">
+                <label for="my-vocab-meaning">뜻 <span class="my-vocab-req" aria-hidden="true">*</span></label>
+                <input id="my-vocab-meaning" name="meaning" type="text" autocomplete="off" placeholder="예: 회복력, 탄력" required maxlength="120" />
+              </div>
+              <div class="my-vocab-field my-vocab-field-example">
+                <label for="my-vocab-example">예문 <span class="my-vocab-opt">(선택)</span></label>
+                <input id="my-vocab-example" name="example" type="text" lang="en" autocomplete="off" placeholder="예: She showed great resilience after the setback." maxlength="240" />
+              </div>
+              <div class="my-vocab-actions">
+                <button type="submit" class="btn btn-primary my-vocab-submit">단어 추가</button>
+                <p class="my-vocab-error" id="my-vocab-error" role="alert" hidden></p>
+              </div>
+            </form>
+
+            <div class="my-vocab-list-wrap">
+              <p class="my-vocab-list-head">내 단어 노트 <span class="my-vocab-count" id="my-vocab-count"></span></p>
+              <ul class="vocab-list my-vocab-list" id="my-vocab-list" aria-live="polite"></ul>
+              <p class="vocab-empty my-vocab-empty" id="my-vocab-empty">아직 직접 입력한 단어가 없습니다. 오늘 공부한 단어를 위에 적어 보세요.</p>
+            </div>
+          </section>
+
           <details class="vocab-past" id="vocab-past">
             <summary>이전 단어 보기 <span class="vocab-past-count" id="vocab-past-count"></span></summary>
             <div class="vocab-past-list" id="vocab-history"></div>
@@ -1498,10 +1757,21 @@
         entries: [
           {
             date: '2026-12-30',
+            source: {
+              title: 'In 2026, women rewrote the rules of endurance running',
+              url: 'https://www.cnn.com/2026/12/30/sport/women-endurance-running-progress-science-intl-hnk'
+            },
             words: [
-              { word: 'consistency', phonetic: '/kənˈsɪstənsi/', pos: '명사', meaning: '꾸준함, 일관성', example: 'Consistency matters more than perfection when learning English.' },
-              { word: 'catch up', phonetic: '/kætʃ ʌp/', pos: '구동사', meaning: '근황을 나누다, 따라잡다', example: "Let's catch up over coffee after our morning round." },
-              { word: 'outlook', phonetic: '/ˈaʊtlʊk/', pos: '명사', meaning: '전망, 시각', example: 'The economic outlook for next year looks cautiously optimistic.' }
+              { word: 'belatedly', phonetic: '/bɪˈleɪtɪdli/', pos: '부사', meaning: '뒤늦게, 때늦게', example: 'The new safety rules were introduced belatedly, long after the accident.' },
+              { word: 'testament', phonetic: '/ˈtestəmənt/', pos: '명사', meaning: '증거, 증명', example: 'Her calm response was a testament to years of practice.' },
+              { word: 'paradigm shift', phonetic: '/ˈpærədaɪm ʃɪft/', pos: '명사구', meaning: '패러다임 전환, 사고의 대전환', example: 'The discovery caused a paradigm shift in how doctors treat the disease.' },
+              { word: 'baselessly', phonetic: '/ˈbeɪsləsli/', pos: '부사', meaning: '근거 없이', example: 'He was baselessly accused of stealing the money.' },
+              { word: 'disprove', phonetic: '/dɪsˈpruːv/', pos: '동사', meaning: '반증하다, 틀렸음을 입증하다', example: 'Scientists need strong evidence to disprove the theory.' },
+              { word: 'groundbreaking', phonetic: '/ˈɡraʊndˌbreɪkɪŋ/', pos: '형용사', meaning: '획기적인, 선구적인', example: 'The team made a groundbreaking discovery in cancer research.' },
+              { word: 'exacting', phonetic: '/ɪɡˈzæktɪŋ/', pos: '형용사', meaning: '엄격한, 까다로운', example: 'The job requires exacting attention to detail.' },
+              { word: 'physique', phonetic: '/fɪˈziːk/', pos: '명사', meaning: '체격, 체형', example: 'Regular exercise and good sleep help maintain a healthy physique.' },
+              { word: 'stewardship', phonetic: '/ˈstuːərdʃɪp/', pos: '명사', meaning: '(책임 있는) 관리, 보살핌', example: 'The park is protected through careful stewardship by local communities.' },
+              { word: 'trickle down', phonetic: '/ˈtrɪkl daʊn/', pos: '구동사', meaning: '점차 퍼져 내려가다', example: 'New technology usually trickles down from research labs to everyday products.' }
             ]
           }
         ]
@@ -1702,12 +1972,28 @@
         return li;
       }
 
+      function renderVocabSource(source) {
+        var wrap = document.getElementById('vocab-source');
+        var link = document.getElementById('vocab-source-link');
+        var titleEl = document.getElementById('vocab-source-title');
+        if (!wrap || !link || !titleEl) return;
+        if (!source || !source.title || !/^https?:\/\//i.test(String(source.url || ''))) {
+          wrap.hidden = true;
+          return;
+        }
+        link.href = source.url;
+        link.setAttribute('aria-label', '출처: CNN — ' + source.title + ' (새 창에서 열기)');
+        titleEl.textContent = source.title;
+        wrap.hidden = false;
+      }
+
       function renderVocab(data) {
         if (!data || !Array.isArray(data.entries)) return;
         var entries = data.entries
           .filter(function (e) { return e && Array.isArray(e.words) && e.words.length > 0; })
           .slice()
           .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+        renderVocabSource(entries.length > 0 ? (entries[0].source || data.source) : data.source);
         if (entries.length === 0) return;
 
         var latest = entries[0];
@@ -1751,6 +2037,136 @@
           }
         }
       }
+
+      // ---- 내가 직접 입력한 단어 (이 브라우저의 localStorage에만 저장) ----
+      var MY_VOCAB_KEY = 'kwansoo_my_vocab_v1';
+      var myVocabForm = document.getElementById('my-vocab-form');
+      var myVocabList = document.getElementById('my-vocab-list');
+      var myVocabEmpty = document.getElementById('my-vocab-empty');
+      var myVocabCount = document.getElementById('my-vocab-count');
+      var myVocabError = document.getElementById('my-vocab-error');
+      var myWords = [];
+
+      function loadMyVocab() {
+        try {
+          var raw = window.localStorage.getItem(MY_VOCAB_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(function (w) {
+            return w && typeof w.word === 'string' && typeof w.meaning === 'string' && w.word.trim() && w.meaning.trim();
+          }).map(function (w, i) {
+            return {
+              id: (w.id && String(w.id)) || ('legacy-' + i),
+              word: w.word.trim(),
+              meaning: w.meaning.trim(),
+              example: typeof w.example === 'string' ? w.example.trim() : '',
+              added: typeof w.added === 'string' ? w.added : ''
+            };
+          });
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveMyVocab() {
+        try {
+          window.localStorage.setItem(MY_VOCAB_KEY, JSON.stringify(myWords));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function todayYmd() {
+        var now = new Date();
+        var m = now.getMonth() + 1;
+        var d = now.getDate();
+        return now.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+      }
+
+      function showMyVocabError(message) {
+        if (!myVocabError) return;
+        myVocabError.textContent = message || '';
+        myVocabError.hidden = !message;
+      }
+
+      function buildMyWordItem(w) {
+        var li = buildWordItem(w);
+        li.classList.add('my-vocab-item');
+
+        var meta = document.createElement('div');
+        meta.className = 'my-vocab-meta';
+
+        var added = document.createElement('span');
+        added.className = 'my-vocab-added';
+        added.textContent = w.added ? formatVocabDate(w.added) + ' 추가' : '직접 입력';
+        meta.appendChild(added);
+
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'my-vocab-del';
+        del.textContent = '삭제';
+        del.setAttribute('aria-label', (w.word || '단어') + ' 삭제');
+        del.addEventListener('click', function () {
+          myWords = myWords.filter(function (item) { return item.id !== w.id; });
+          saveMyVocab();
+          renderMyVocab();
+        });
+        meta.appendChild(del);
+
+        li.appendChild(meta);
+        return li;
+      }
+
+      function renderMyVocab() {
+        if (myVocabList) {
+          myVocabList.textContent = '';
+          myWords.forEach(function (w) { myVocabList.appendChild(buildMyWordItem(w)); });
+        }
+        if (myVocabEmpty) myVocabEmpty.hidden = myWords.length > 0;
+        if (myVocabCount) myVocabCount.textContent = myWords.length ? '(' + myWords.length + '개)' : '';
+      }
+
+      if (myVocabForm) {
+        myVocabForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var wordInput = document.getElementById('my-vocab-word');
+          var meaningInput = document.getElementById('my-vocab-meaning');
+          var exampleInput = document.getElementById('my-vocab-example');
+          var word = wordInput ? wordInput.value.trim() : '';
+          var meaning = meaningInput ? meaningInput.value.trim() : '';
+          var example = exampleInput ? exampleInput.value.trim() : '';
+
+          if (!word || !meaning) {
+            showMyVocabError(!word ? '영단어나 표현을 입력해 주세요.' : '뜻을 입력해 주세요.');
+            if (!word && wordInput) wordInput.focus();
+            else if (meaningInput) meaningInput.focus();
+            return;
+          }
+
+          myWords.unshift({
+            id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            word: word,
+            meaning: meaning,
+            example: example,
+            added: todayYmd()
+          });
+
+          if (!saveMyVocab()) {
+            showMyVocabError('이 브라우저에 저장하지 못했습니다. 저장 공간이 막혀 있을 수 있습니다.');
+          } else {
+            showMyVocabError('');
+          }
+
+          renderMyVocab();
+          myVocabForm.reset();
+          if (wordInput) wordInput.focus();
+        });
+      }
+
+      myWords = loadMyVocab();
+      renderMyVocab();
 
       renderVocab(FALLBACK_VOCAB);
 
