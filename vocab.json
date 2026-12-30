@@ -1,0 +1,31 @@
+{
+  "updated": "2026-12-30",
+  "entries": [
+    {
+      "date": "2026-12-30",
+      "words": [
+        {
+          "word": "consistency",
+          "phonetic": "/kənˈsɪstənsi/",
+          "pos": "명사",
+          "meaning": "꾸준함, 일관성",
+          "example": "Consistency matters more than perfection when learning English."
+        },
+        {
+          "word": "catch up",
+          "phonetic": "/kætʃ ʌp/",
+          "pos": "구동사",
+          "meaning": "근황을 나누다, 따라잡다",
+          "example": "Let's catch up over coffee after our morning round."
+        },
+        {
+          "word": "outlook",
+          "phonetic": "/ˈaʊtlʊk/",
+          "pos": "명사",
+          "meaning": "전망, 시각",
+          "example": "The economic outlook for next year looks cautiously optimistic."
+        }
+      ]
+    }
+  ]
+}
