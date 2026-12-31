@@ -1169,6 +1169,633 @@
       color: #7C6F55;
     }
 
+    /* ---------- Daily Journal (일상 기록) ---------- */
+    .journal-anchor { display: block; height: 0; overflow: hidden; }
+
+    .journal-head { margin-bottom: 10px; }
+
+    .journal-intro {
+      margin: 0 0 22px;
+      max-width: 780px;
+    }
+
+    .journal-write-btn { flex: none; }
+
+    .journal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 26px;
+    }
+
+    .journal-months { max-width: 100%; }
+    .journal-months .filter-btn { padding: 7px 15px; font-size: 0.84rem; }
+
+    .sort-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: #F1EFE9;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+
+    .sort-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sort-btn:hover { color: var(--forest); }
+
+    .sort-btn.is-active {
+      background: #FFFFFF;
+      color: var(--forest);
+      font-weight: 600;
+      box-shadow: 0 2px 6px -2px rgba(31, 36, 33, 0.2);
+    }
+
+    .journal-month-group { margin-bottom: 34px; }
+    .journal-month-group:last-child { margin-bottom: 0; }
+
+    .journal-month-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    .journal-month-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .journal-month-count {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted-2);
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .journal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .journal-card:hover {
+      transform: translateY(-3px);
+      border-color: #DCD6C8;
+      box-shadow: 0 18px 36px -24px rgba(31, 36, 33, 0.38);
+    }
+
+    .journal-card.card-enter { animation: cardIn 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+    .journal-card-photos {
+      display: grid;
+      gap: 2px;
+      background: var(--line-soft);
+    }
+
+    .journal-card-photos.is-single { grid-template-columns: 1fr; }
+    .journal-card-photos.is-pair { grid-template-columns: 1fr 1fr; }
+
+    .journal-photo-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: #EFECE4;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .journal-card-photos.is-single .journal-photo-btn { aspect-ratio: 16 / 10; }
+    .journal-card-photos.is-pair .journal-photo-btn { aspect-ratio: 4 / 3; }
+
+    .journal-photo-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .journal-card:hover .journal-photo-btn img { transform: scale(1.025); }
+
+    .journal-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 22px 24px 20px;
+    }
+
+    .journal-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .journal-date {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .journal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .journal-badge::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.8;
+    }
+
+    .journal-badge.is-perm { background: rgba(47, 93, 80, 0.08); color: var(--forest); }
+    .journal-badge.is-local { background: rgba(176, 141, 87, 0.15); color: #7A5E33; }
+
+    .journal-card-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.22rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .journal-title-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .journal-title-btn:hover { color: var(--forest); }
+
+    .journal-excerpt {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.8;
+      color: var(--muted);
+      white-space: pre-line;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .journal-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .journal-mini-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--line);
+      background: #FAF8F3;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .journal-mini-btn:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+      background: rgba(47, 93, 80, 0.06);
+    }
+
+    .journal-mini-danger:hover {
+      border-color: #B4574A;
+      color: #A3463A;
+      background: rgba(180, 87, 74, 0.08);
+    }
+
+    .journal-empty {
+      margin: 0;
+      padding: 36px 20px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--muted-2);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .journal-empty[hidden] { display: none; }
+
+    .journal-backup {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 0.8rem;
+      color: var(--muted-2);
+    }
+
+    .journal-link-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: none;
+      padding: 2px 0;
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: underline;
+      text-decoration-color: rgba(95, 104, 98, 0.35);
+      text-underline-offset: 3px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .journal-link-btn:hover { color: var(--forest); }
+    .journal-backup.is-muted #journal-export { opacity: 0.55; }
+    .journal-backup-sep { color: var(--gold); }
+
+    .journal-backup-note {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--muted-2);
+    }
+
+    .journal-backup-note.is-error { color: #A3463A; }
+
+    /* Journal dialogs (write / detail) */
+    .journal-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3vw, 28px);
+    }
+
+    .journal-modal[hidden] { display: none; }
+
+    .journal-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 30, 26, 0.56);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .journal-dialog {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 580px;
+      max-height: calc(100vh - 2 * clamp(12px, 3vw, 28px));
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 30px 70px -24px rgba(15, 30, 24, 0.55);
+      padding: clamp(22px, 3vw, 30px);
+      animation: journalIn 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    @keyframes journalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .journal-dialog-view { max-width: 760px; }
+
+    .journal-dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .journal-dialog-head .eyebrow { margin-bottom: 8px; }
+
+    .journal-dialog-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 2vw, 1.45rem);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .journal-close {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #FAF8F3;
+      color: var(--muted);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .journal-close:hover { background: #FFFFFF; color: var(--forest); border-color: var(--forest); }
+
+    .journal-form { display: grid; gap: 16px; }
+
+    .journal-field { display: grid; gap: 6px; }
+
+    .journal-field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0.01em;
+    }
+
+    .journal-field input[type="date"],
+    .journal-field input[type="text"],
+    .journal-field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: #FCFBF8;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .journal-field input[type="date"] { max-width: 220px; }
+    .journal-field textarea { resize: vertical; min-height: 130px; }
+
+    .journal-field input:focus,
+    .journal-field textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.12);
+    }
+
+    .journal-field input[type="file"] {
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 100%;
+    }
+
+    .journal-field input[type="file"]::file-selector-button {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--forest);
+      background: rgba(47, 93, 80, 0.07);
+      border: 1px solid rgba(47, 93, 80, 0.22);
+      border-radius: 999px;
+      padding: 7px 14px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    .journal-opt { font-weight: 400; color: var(--muted-2); font-size: 0.78rem; }
+
+    .journal-hint {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted-2);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .journal-previews {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .journal-previews:empty { display: none; }
+
+    .journal-preview {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #EFECE4;
+    }
+
+    .journal-preview img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .journal-preview-remove {
+      appearance: none;
+      -webkit-appearance: none;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(20, 30, 26, 0.72);
+      color: #FFFFFF;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .journal-preview-remove:hover { background: #A3463A; }
+
+    .journal-form-msg {
+      margin: 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(180, 87, 74, 0.09);
+      border: 1px solid rgba(180, 87, 74, 0.28);
+      color: #8C3B30;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .journal-form-msg[hidden] { display: none; }
+
+    .journal-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .journal-view-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .journal-view-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+
+    .journal-view-title {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .journal-view-body {
+      font-size: 0.98rem;
+      line-height: 1.9;
+      color: var(--ink-soft);
+      white-space: pre-line;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .journal-view-body:empty { display: none; }
+
+    .journal-view-photos {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .journal-view-photos:empty { display: none; }
+
+    .journal-view-photos img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line-soft);
+      background: #EFECE4;
+    }
+
+    .journal-view-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .journal-view-actions[hidden] { display: none; }
+
     /* ---------- Buttons ---------- */
     .btn {
       display: inline-flex;
@@ -1419,6 +2046,9 @@
       .english-links { grid-template-columns: 1fr; gap: 12px; }
       .english-link { padding: 20px 22px; border-radius: 16px; }
       .vocab { margin-top: 22px; padding: 24px 20px; border-radius: 18px; }
+      .journal-grid { grid-template-columns: 1fr; gap: 16px; }
+      .journal-dialog { border-radius: 18px; }
+      .journal-backup-note { margin-left: 0; width: 100%; }
       .calendar-card {
         flex-direction: column;
         align-items: flex-start;
@@ -1468,6 +2098,22 @@
       .archive-note { margin-bottom: 20px; }
       .archive-note .dot-sep { display: none; }
       .note-meta { margin-left: 0; }
+      .journal-intro { margin-bottom: 16px; }
+      .journal-toolbar { gap: 10px; margin-bottom: 22px; }
+      .journal-months {
+        flex-wrap: nowrap;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .journal-months::-webkit-scrollbar { display: none; }
+      .journal-months .filter-btn { flex: none; padding: 7px 14px; font-size: 0.82rem; }
+      .journal-card-body { padding: 18px 18px 16px; }
+      .journal-card-title { font-size: 1.16rem; }
+      .journal-month-heading { font-size: 1rem; margin-bottom: 12px; }
+      .journal-form-actions .btn { flex: 1; }
+      .journal-view-actions .btn { flex: 1; }
       .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
       .footer-note { order: 3; }
       .english-link { padding: 18px 18px; gap: 12px; }
@@ -1585,105 +2231,41 @@
       </div>
     </section>
 
-    <!-- Archive -->
-    <section class="archive" id="archive" aria-labelledby="archive-title">
+    <!-- Daily Journal (일상 기록) -->
+    <section class="archive journal" id="archive" aria-labelledby="archive-title">
+      <span class="journal-anchor" id="golf" aria-hidden="true"></span>
+      <span class="journal-anchor" id="notes" aria-hidden="true"></span>
       <div class="container">
-        <div class="section-head">
+        <div class="section-head journal-head">
           <div class="section-heading">
             <p class="eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>ARCHIVE
+              <span class="eyebrow-dot" aria-hidden="true"></span>DAILY JOURNAL
             </p>
-            <h2 class="section-title" id="archive-title">최근의 기록</h2>
+            <h2 class="section-title" id="archive-title">일상 기록</h2>
           </div>
-          <div class="filter" role="group" aria-label="기록 분류 필터">
-            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">전체</button>
-            <button type="button" class="filter-btn" data-filter="golf" aria-pressed="false">골프</button>
-            <button type="button" class="filter-btn" data-filter="notes" aria-pressed="false">메모</button>
-            <button type="button" class="filter-btn" data-filter="english" aria-pressed="false">영어</button>
+          <button type="button" class="btn btn-primary journal-write-btn" id="journal-write-open">
+            <span aria-hidden="true">+</span>&nbsp;기록 쓰기
+          </button>
+        </div>
+        <p class="archive-note journal-intro">특별한 하루와 사진 1~2장을 월별로 모아 둡니다. 웹에서 직접 쓰시면 이 기기에 저장되고, 비서님께 보내 주시면 모든 기기에서 보이도록 영구 보관됩니다. <span class="note-meta"><span class="dot-sep" aria-hidden="true">·</span> <span id="result-count" aria-live="polite"></span></span></p>
+
+        <div class="journal-toolbar">
+          <div class="filter journal-months" id="journal-months" role="group" aria-label="월별 필터"></div>
+          <div class="sort-toggle" role="group" aria-label="정렬 순서">
+            <button type="button" class="sort-btn is-active" data-sort="desc" aria-pressed="true">최신순</button>
+            <button type="button" class="sort-btn" data-sort="asc" aria-pressed="false">오래된순</button>
           </div>
         </div>
-        <p class="archive-note">아래 기록은 페이지 구성을 보여 드리기 위한 예시 항목입니다. <span class="note-meta"><span class="dot-sep" aria-hidden="true">·</span> <span id="result-count" aria-live="polite">6개의 기록</span></span></p>
 
-        <div class="grid" id="archive-grid">
+        <div class="journal-list" id="journal-list" aria-live="polite"></div>
+        <p class="journal-empty" id="journal-empty" hidden>아직 기록이 없습니다. <strong>+ 기록 쓰기</strong>로 오늘의 하루를 남겨 보세요.</p>
 
-          <article class="card" id="golf" data-category="golf">
-            <div class="card-top">
-              <span class="badge badge-golf"><span class="badge-dot" aria-hidden="true"></span>골프</span>
-              <span class="sample-tag">예시</span>
-            </div>
-            <h3 class="card-title">겨울 라운딩 체크리스트 &amp; 방한 팁</h3>
-            <p class="card-excerpt">추운 날 필드에 나서기 전, 날씨와 바람부터 확인합니다. 핫팩과 여분 장갑, 따뜻한 차 한 잔을 챙기면 긴 라운딩도 한결 수월해집니다.</p>
-            <div class="card-foot">
-              <time datetime="2026-12-18">2026. 12. 18</time>
-              <span class="card-cat-en">Golf Log</span>
-            </div>
-          </article>
-
-          <article class="card" data-category="golf">
-            <div class="card-top">
-              <span class="badge badge-golf"><span class="badge-dot" aria-hidden="true"></span>골프</span>
-              <span class="sample-tag">예시</span>
-            </div>
-            <h3 class="card-title">스윙 연습 후 메모 — 템포와 그립</h3>
-            <p class="card-excerpt">힘을 빼고 일정한 템포를 유지하는 연습을 했습니다. 그립을 살짝 가볍게 잡은 날 임팩트가 더 안정적으로 느껴졌고, 다음 연습에서도 같은 리듬을 이어 가 보려 합니다.</p>
-            <div class="card-foot">
-              <time datetime="2026-12-09">2026. 12. 09</time>
-              <span class="card-cat-en">Golf Log</span>
-            </div>
-          </article>
-
-          <article class="card" id="notes" data-category="notes">
-            <div class="card-top">
-              <span class="badge badge-notes"><span class="badge-dot" aria-hidden="true"></span>메모</span>
-              <span class="sample-tag">예시</span>
-            </div>
-            <h3 class="card-title">연말 시장 흐름 정리 메모</h3>
-            <p class="card-excerpt">한 해 동안의 금리와 환율 흐름을 큰 줄기로 정리해 둡니다. 새해 초에 다시 읽어 보기 위한 짧은 기록입니다.</p>
-            <div class="card-foot">
-              <time datetime="2026-12-22">2026. 12. 22</time>
-              <span class="card-cat-en">Notes</span>
-            </div>
-          </article>
-
-          <article class="card" data-category="notes">
-            <div class="card-top">
-              <span class="badge badge-notes"><span class="badge-dot" aria-hidden="true"></span>메모</span>
-              <span class="sample-tag">예시</span>
-            </div>
-            <h3 class="card-title">새해에 살펴볼 경제·금값 변수들</h3>
-            <p class="card-excerpt">달러의 방향, 실질금리, 그리고 주요국 중앙은행의 움직임. 금값을 볼 때 함께 확인하면 좋은 세 가지를 적어 둡니다.</p>
-            <div class="card-foot">
-              <time datetime="2026-12-27">2026. 12. 27</time>
-              <span class="card-cat-en">Notes</span>
-            </div>
-          </article>
-
-          <article class="card" id="archive-english" data-category="english">
-            <div class="card-top">
-              <span class="badge badge-english"><span class="badge-dot" aria-hidden="true"></span>영어</span>
-              <span class="sample-tag">예시</span>
-            </div>
-            <h3 class="card-title" lang="en">“a quick golf practice”</h3>
-            <p class="card-excerpt">짧게 시간을 내어 가볍게 연습할 때 쓰는 자연스러운 표현입니다. <span lang="en">“I had a quick golf practice this morning.”</span>처럼 한 문장으로 말해 봅니다.</p>
-            <div class="card-foot">
-              <time datetime="2026-12-20">2026. 12. 20</time>
-              <span class="card-cat-en">English</span>
-            </div>
-          </article>
-
-          <article class="card" data-category="english">
-            <div class="card-top">
-              <span class="badge badge-english"><span class="badge-dot" aria-hidden="true"></span>영어</span>
-              <span class="sample-tag">예시</span>
-            </div>
-            <h3 class="card-title" lang="en">“reply in audio instead of text”</h3>
-            <p class="card-excerpt">문자 대신 음성으로 답한다는 뜻입니다. 메시지를 주고받을 때 자주 쓰는 표현이라 짧게 적어 둡니다.</p>
-            <div class="card-foot">
-              <time datetime="2026-12-11">2026. 12. 11</time>
-              <span class="card-cat-en">English</span>
-            </div>
-          </article>
-
+        <div class="journal-backup" id="journal-backup">
+          <button type="button" class="journal-link-btn" id="journal-export">내 기기 글 백업(JSON)</button>
+          <span class="journal-backup-sep" aria-hidden="true">·</span>
+          <button type="button" class="journal-link-btn" id="journal-import-btn">백업 불러오기</button>
+          <input type="file" id="journal-import-input" accept="application/json,.json" hidden />
+          <span class="journal-backup-note" id="journal-storage-note" role="status"></span>
         </div>
       </div>
     </section>
@@ -1850,55 +2432,71 @@
     </div>
   </footer>
 
+  <!-- Journal: 글쓰기 / 수정 창 -->
+  <div class="journal-modal" id="journal-write-modal" hidden>
+    <div class="journal-modal-backdrop" data-journal-close="write"></div>
+    <div class="journal-dialog" role="dialog" aria-modal="true" aria-labelledby="journal-write-title">
+      <div class="journal-dialog-head">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span><span id="journal-write-eyebrow">NEW ENTRY</span>
+          </p>
+          <h3 class="journal-dialog-title" id="journal-write-title">오늘의 기록 쓰기</h3>
+        </div>
+        <button type="button" class="journal-close" data-journal-close="write" aria-label="글쓰기 창 닫기">×</button>
+      </div>
+      <form class="journal-form" id="journal-form" novalidate>
+        <input type="hidden" id="journal-edit-id" value="" />
+        <div class="journal-field">
+          <label for="journal-date">날짜</label>
+          <input id="journal-date" name="date" type="date" required />
+        </div>
+        <div class="journal-field">
+          <label for="journal-title">제목</label>
+          <input id="journal-title" name="title" type="text" maxlength="80" autocomplete="off" placeholder="예: 오늘 광교산 등산" required />
+        </div>
+        <div class="journal-field">
+          <label for="journal-body">내용</label>
+          <textarea id="journal-body" name="body" rows="6" maxlength="4000" placeholder="오늘 있었던 특별한 일을 편하게 적어 주세요. 줄바꿈도 그대로 남습니다."></textarea>
+        </div>
+        <div class="journal-field">
+          <label for="journal-photos">사진 첨부 <span class="journal-opt">(최대 2장)</span></label>
+          <input id="journal-photos" name="photos" type="file" accept="image/*" multiple />
+          <p class="journal-hint">선택한 사진은 긴 변 1200px 이내로 자동으로 줄여 이 기기에 저장합니다.</p>
+          <div class="journal-previews" id="journal-previews"></div>
+        </div>
+        <p class="journal-form-msg" id="journal-form-msg" role="alert" hidden></p>
+        <div class="journal-form-actions">
+          <button type="button" class="btn btn-subtle" id="journal-form-cancel">취소</button>
+          <button type="submit" class="btn btn-primary" id="journal-form-submit">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Journal: 기록 크게 보기 -->
+  <div class="journal-modal" id="journal-view-modal" hidden>
+    <div class="journal-modal-backdrop" data-journal-close="view"></div>
+    <div class="journal-dialog journal-dialog-view" role="dialog" aria-modal="true" aria-labelledby="journal-view-title">
+      <div class="journal-view-top">
+        <div class="journal-view-meta">
+          <time class="journal-date" id="journal-view-date"></time>
+          <span class="journal-badge" id="journal-view-badge"></span>
+        </div>
+        <button type="button" class="journal-close" data-journal-close="view" aria-label="기록 닫기">×</button>
+      </div>
+      <h3 class="journal-view-title" id="journal-view-title"></h3>
+      <div class="journal-view-body" id="journal-view-body"></div>
+      <div class="journal-view-photos" id="journal-view-photos"></div>
+      <div class="journal-view-actions" id="journal-view-actions" hidden>
+        <button type="button" class="btn btn-subtle" id="journal-view-edit">수정</button>
+        <button type="button" class="btn btn-subtle" id="journal-view-delete">삭제</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
-      var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-      var cards = Array.prototype.slice.call(document.querySelectorAll('#archive-grid .card'));
-      var count = document.getElementById('result-count');
-      var categories = ['golf', 'notes', 'english'];
-
-      function applyFilter(filter) {
-        var visible = 0;
-
-        cards.forEach(function (card) {
-          var match = filter === 'all' || card.dataset.category === filter;
-          if (match) {
-            card.hidden = false;
-            card.classList.remove('card-enter');
-            void card.offsetWidth;
-            card.classList.add('card-enter');
-            visible += 1;
-          } else {
-            card.hidden = true;
-          }
-        });
-
-        buttons.forEach(function (button) {
-          var active = button.dataset.filter === filter;
-          button.classList.toggle('is-active', active);
-          button.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-
-        if (count) {
-          count.textContent = visible + '개의 기록';
-        }
-      }
-
-      buttons.forEach(function (button) {
-        button.addEventListener('click', function () {
-          applyFilter(button.dataset.filter);
-        });
-      });
-
-      // Header category links also filter the archive before the anchor jump.
-      Array.prototype.slice.call(document.querySelectorAll('.nav-link[data-nav]')).forEach(function (link) {
-        var target = link.dataset.nav;
-        if (categories.indexOf(target) === -1) return;
-        link.addEventListener('click', function () {
-          applyFilter(target);
-        });
-      });
-
       // Daily vocabulary notebook
       var FALLBACK_VOCAB = {
         updated: '2026-12-30',
@@ -2441,6 +3039,878 @@
 
       show(0);
       schedule();
+    })();
+    // Daily journal (일상 기록): journal.json (영구 보관) + localStorage (이 기기 저장)
+    (function () {
+      var JOURNAL_KEY = 'kwansoo_journal_local_v1';
+      var MAX_PHOTOS = 2;
+      var MAX_SIDE = 1200;
+      var JPEG_QUALITY = 0.78;
+      var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+      var FALLBACK_JOURNAL = {
+        updated: '2026-12-31',
+        entries: [
+          {
+            id: 'entry-20261231-sample',
+            date: '2026-12-31',
+            title: '개인 홈페이지 첫 화면 단장',
+            body: '가족 여행 사진으로 첫 화면 슬라이드쇼를 만들고, 일상 기록장을 열었습니다. 새해에는 등산·골프·여행 이야기를 이곳에 차분히 모아 보려 합니다.',
+            photos: [],
+            source: 'github'
+          }
+        ]
+      };
+
+      var listEl = document.getElementById('journal-list');
+      var emptyEl = document.getElementById('journal-empty');
+      var monthsEl = document.getElementById('journal-months');
+      var countEl = document.getElementById('result-count');
+      var backupEl = document.getElementById('journal-backup');
+      var noteEl = document.getElementById('journal-storage-note');
+      var exportBtn = document.getElementById('journal-export');
+      var importBtn = document.getElementById('journal-import-btn');
+      var importInput = document.getElementById('journal-import-input');
+      var writeOpenBtn = document.getElementById('journal-write-open');
+
+      var writeModal = document.getElementById('journal-write-modal');
+      var viewModal = document.getElementById('journal-view-modal');
+      var form = document.getElementById('journal-form');
+      var editIdEl = document.getElementById('journal-edit-id');
+      var dateEl = document.getElementById('journal-date');
+      var titleEl = document.getElementById('journal-title');
+      var bodyEl = document.getElementById('journal-body');
+      var photosEl = document.getElementById('journal-photos');
+      var previewsEl = document.getElementById('journal-previews');
+      var formMsg = document.getElementById('journal-form-msg');
+      var formCancel = document.getElementById('journal-form-cancel');
+      var writeTitleEl = document.getElementById('journal-write-title');
+      var writeEyebrowEl = document.getElementById('journal-write-eyebrow');
+      var submitBtn = document.getElementById('journal-form-submit');
+
+      var viewDate = document.getElementById('journal-view-date');
+      var viewBadge = document.getElementById('journal-view-badge');
+      var viewTitle = document.getElementById('journal-view-title');
+      var viewBody = document.getElementById('journal-view-body');
+      var viewPhotos = document.getElementById('journal-view-photos');
+      var viewActions = document.getElementById('journal-view-actions');
+      var viewEdit = document.getElementById('journal-view-edit');
+      var viewDelete = document.getElementById('journal-view-delete');
+
+      if (!listEl || !form || !writeModal || !viewModal) return;
+
+      var githubEntries = [];
+      var localEntries = [];
+      var activeMonth = 'all';
+      var sortOrder = 'desc';
+      var draftPhotos = [];
+      var currentViewId = null;
+      var noteTimer = null;
+
+      /* ---------- helpers ---------- */
+
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+      function journalToday() {
+        var now = new Date();
+        return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+      }
+
+      function isValidDateString(value) {
+        var s = String(value || '');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+        var parts = s.split('-');
+        var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+        if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+        var dt = new Date(y, m - 1, d);
+        return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+      }
+
+      function formatDateDisplay(dateStr) {
+        if (!isValidDateString(dateStr)) return String(dateStr || '');
+        var parts = dateStr.split('-');
+        var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+        var day = new Date(y, m - 1, d).getDay();
+        return y + '. ' + pad2(m) + '. ' + pad2(d) + ' (' + WEEKDAYS[day] + ')';
+      }
+
+      function monthKey(dateStr) {
+        return isValidDateString(dateStr) ? String(dateStr).slice(0, 7) : '';
+      }
+
+      function formatMonthLabel(ym) {
+        var parts = String(ym || '').split('-');
+        if (parts.length !== 2) return String(ym || '');
+        return parts[0] + '년 ' + parseInt(parts[1], 10) + '월';
+      }
+
+      function isSafePhoto(src) {
+        if (typeof src !== 'string') return false;
+        if (/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(src)) return true;
+        return /^(?!javascript:|data:|https?:|\/\/)[A-Za-z0-9_\-./]+\.(jpe?g|png|webp|gif)$/i.test(src);
+      }
+
+      function cleanPhotos(photos) {
+        if (!Array.isArray(photos)) return [];
+        return photos.filter(isSafePhoto).slice(0, MAX_PHOTOS);
+      }
+
+      function normalizeGithubEntry(raw, index) {
+        if (!raw || !isValidDateString(raw.date)) return null;
+        return {
+          id: raw.id ? String(raw.id) : ('entry-' + raw.date.replace(/-/g, '') + '-' + index),
+          date: raw.date,
+          title: typeof raw.title === 'string' ? raw.title : '',
+          body: typeof raw.body === 'string' ? raw.body : '',
+          photos: cleanPhotos(raw.photos),
+          source: 'github'
+        };
+      }
+
+      function normalizeLocalEntry(raw, fallbackId) {
+        if (!raw || !isValidDateString(raw.date)) return null;
+        var title = typeof raw.title === 'string' ? raw.title.trim() : '';
+        var body = typeof raw.body === 'string' ? raw.body.replace(/\s+$/, '') : '';
+        if (!title && !body && !(Array.isArray(raw.photos) && raw.photos.length)) return null;
+        return {
+          id: (raw.id && typeof raw.id === 'string' && raw.id.trim()) ? raw.id.trim().slice(0, 80) : fallbackId,
+          date: raw.date,
+          title: title.slice(0, 80),
+          body: body.slice(0, 4000),
+          photos: cleanPhotos(raw.photos),
+          source: 'local',
+          createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : '',
+          updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : ''
+        };
+      }
+
+      /* ---------- localStorage ---------- */
+
+      function loadLocalJournal() {
+        try {
+          var raw = window.localStorage.getItem(JOURNAL_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : []);
+          var out = [];
+          list.forEach(function (item, i) {
+            var e = normalizeLocalEntry(item, 'local-' + i);
+            if (e) out.push(e);
+          });
+          return out;
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function persistLocal(entries) {
+        try {
+          window.localStorage.setItem(JOURNAL_KEY, JSON.stringify(entries));
+          return { ok: true };
+        } catch (err) {
+          var name = err && err.name ? String(err.name) : '';
+          var code = err && err.code;
+          var quota = name === 'QuotaExceededError' || name === 'NS_ERROR_DOM_QUOTA_REACHED' || code === 22 || code === 1014;
+          return { ok: false, quota: quota };
+        }
+      }
+
+      /* ---------- rendering ---------- */
+
+      function allEntries() {
+        return githubEntries.concat(localEntries);
+      }
+
+      function findEntry(id) {
+        var all = allEntries();
+        for (var i = 0; i < all.length; i++) {
+          if (all[i].id === id) return all[i];
+        }
+        return null;
+      }
+
+      function sortEntries(list, order) {
+        return list.slice().sort(function (a, b) {
+          var d = String(a.date).localeCompare(String(b.date));
+          if (d === 0) d = String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
+          if (d === 0) d = String(a.id).localeCompare(String(b.id));
+          return order === 'asc' ? d : -d;
+        });
+      }
+
+      function listMonths(list) {
+        var seen = {};
+        var arr = [];
+        list.forEach(function (e) {
+          var m = monthKey(e.date);
+          if (m && !seen[m]) { seen[m] = 1; arr.push(m); }
+        });
+        arr.sort(function (a, b) { return b.localeCompare(a); });
+        return arr;
+      }
+
+      function buildBadge(source) {
+        var b = document.createElement('span');
+        b.className = 'journal-badge ' + (source === 'local' ? 'is-local' : 'is-perm');
+        b.textContent = source === 'local' ? '이 기기 저장' : '영구 보관';
+        return b;
+      }
+
+      function buildCard(entry, isNew) {
+        var card = document.createElement('article');
+        card.className = 'journal-card' + (isNew ? ' card-enter' : '');
+        card.dataset.id = entry.id;
+        card.dataset.source = entry.source;
+
+        if (entry.photos.length) {
+          var photos = document.createElement('div');
+          photos.className = 'journal-card-photos ' + (entry.photos.length > 1 ? 'is-pair' : 'is-single');
+          entry.photos.forEach(function (src, i) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'journal-photo-btn';
+            btn.dataset.journalAction = 'open';
+            btn.dataset.id = entry.id;
+            btn.setAttribute('aria-label', (entry.title || '기록') + ' 사진 ' + (i + 1) + ' 크게 보기');
+            var img = document.createElement('img');
+            img.src = src;
+            img.alt = (entry.title || '기록') + ' 사진 ' + (i + 1);
+            img.loading = 'lazy';
+            btn.appendChild(img);
+            photos.appendChild(btn);
+          });
+          card.appendChild(photos);
+        }
+
+        var bodyWrap = document.createElement('div');
+        bodyWrap.className = 'journal-card-body';
+
+        var top = document.createElement('div');
+        top.className = 'journal-card-top';
+        var time = document.createElement('time');
+        time.className = 'journal-date';
+        time.dateTime = entry.date;
+        time.textContent = formatDateDisplay(entry.date);
+        top.appendChild(time);
+        top.appendChild(buildBadge(entry.source));
+        bodyWrap.appendChild(top);
+
+        var h = document.createElement('h4');
+        h.className = 'journal-card-title';
+        var tbtn = document.createElement('button');
+        tbtn.type = 'button';
+        tbtn.className = 'journal-title-btn';
+        tbtn.dataset.journalAction = 'open';
+        tbtn.dataset.id = entry.id;
+        tbtn.textContent = entry.title || '(제목 없음)';
+        h.appendChild(tbtn);
+        bodyWrap.appendChild(h);
+
+        if (entry.body) {
+          var ex = document.createElement('p');
+          ex.className = 'journal-excerpt';
+          ex.textContent = entry.body;
+          bodyWrap.appendChild(ex);
+        }
+
+        if (entry.source === 'local') {
+          var foot = document.createElement('div');
+          foot.className = 'journal-card-foot';
+          var editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'journal-mini-btn';
+          editBtn.dataset.journalAction = 'edit';
+          editBtn.dataset.id = entry.id;
+          editBtn.textContent = '수정';
+          editBtn.setAttribute('aria-label', (entry.title || '기록') + ' 수정');
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'journal-mini-btn journal-mini-danger';
+          delBtn.dataset.journalAction = 'delete';
+          delBtn.dataset.id = entry.id;
+          delBtn.textContent = '삭제';
+          delBtn.setAttribute('aria-label', (entry.title || '기록') + ' 삭제');
+          foot.appendChild(editBtn);
+          foot.appendChild(delBtn);
+          bodyWrap.appendChild(foot);
+        }
+
+        card.appendChild(bodyWrap);
+        return card;
+      }
+
+      function renderMonths(months) {
+        if (!monthsEl) return;
+        if (activeMonth !== 'all' && months.indexOf(activeMonth) === -1) activeMonth = 'all';
+        monthsEl.textContent = '';
+        var items = [{ key: 'all', label: '전체' }].concat(months.map(function (m) {
+          return { key: m, label: formatMonthLabel(m) };
+        }));
+        items.forEach(function (item) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'filter-btn' + (item.key === activeMonth ? ' is-active' : '');
+          b.dataset.month = item.key;
+          b.setAttribute('aria-pressed', item.key === activeMonth ? 'true' : 'false');
+          b.textContent = item.label;
+          monthsEl.appendChild(b);
+        });
+      }
+
+      function updateStorageNote() {
+        if (!noteEl) return;
+        if (noteEl.dataset.custom === '1') return;
+        noteEl.classList.remove('is-error');
+        noteEl.textContent = localEntries.length ? '이 기기에 저장된 글 ' + localEntries.length + '개' : '';
+      }
+
+      function setNote(text, isError) {
+        if (!noteEl) return;
+        noteEl.textContent = text || '';
+        noteEl.classList.toggle('is-error', !!isError);
+        noteEl.dataset.custom = '1';
+        if (noteTimer) clearTimeout(noteTimer);
+        noteTimer = setTimeout(function () {
+          noteEl.dataset.custom = '';
+          updateStorageNote();
+        }, 7000);
+      }
+
+      function render(focusId) {
+        var all = allEntries();
+        var months = listMonths(all);
+        renderMonths(months);
+
+        var filtered = all.filter(function (e) {
+          return activeMonth === 'all' || monthKey(e.date) === activeMonth;
+        });
+        var sorted = sortEntries(filtered, sortOrder);
+
+        var groups = [];
+        var groupMap = {};
+        sorted.forEach(function (e) {
+          var m = monthKey(e.date);
+          if (!groupMap[m]) { groupMap[m] = { month: m, items: [] }; groups.push(groupMap[m]); }
+          groupMap[m].items.push(e);
+        });
+
+        listEl.textContent = '';
+        groups.forEach(function (g) {
+          var sec = document.createElement('section');
+          sec.className = 'journal-month-group';
+          sec.dataset.month = g.month;
+
+          var h = document.createElement('h3');
+          h.className = 'journal-month-heading';
+          var label = document.createElement('span');
+          label.textContent = formatMonthLabel(g.month);
+          var cnt = document.createElement('span');
+          cnt.className = 'journal-month-count';
+          cnt.textContent = g.items.length + '편';
+          h.appendChild(label);
+          h.appendChild(cnt);
+          sec.appendChild(h);
+
+          var grid = document.createElement('div');
+          grid.className = 'journal-grid';
+          g.items.forEach(function (e) {
+            grid.appendChild(buildCard(e, focusId && e.id === focusId));
+          });
+          sec.appendChild(grid);
+          listEl.appendChild(sec);
+        });
+
+        if (emptyEl) {
+          emptyEl.hidden = filtered.length > 0;
+          if (filtered.length === 0) {
+            emptyEl.innerHTML = '';
+            if (all.length === 0) {
+              emptyEl.textContent = '아직 기록이 없습니다. + 기록 쓰기로 오늘의 하루를 남겨 보세요.';
+            } else {
+              emptyEl.textContent = '이 달에는 아직 기록이 없습니다.';
+            }
+          }
+        }
+
+        if (countEl) countEl.textContent = filtered.length + '개의 기록';
+        if (backupEl) backupEl.classList.toggle('is-muted', localEntries.length === 0);
+        updateStorageNote();
+      }
+
+      /* ---------- write / edit modal ---------- */
+
+      function syncBodyLock() {
+        var open = !writeModal.hidden || !viewModal.hidden;
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      function showFormMsg(msg) {
+        if (!formMsg) return;
+        formMsg.textContent = msg || '';
+        formMsg.hidden = !msg;
+      }
+
+      function hideFormMsg() { showFormMsg(''); }
+
+      function renderPreviews() {
+        if (!previewsEl) return;
+        previewsEl.textContent = '';
+        draftPhotos.forEach(function (src, i) {
+          var wrap = document.createElement('div');
+          wrap.className = 'journal-preview';
+          var img = document.createElement('img');
+          img.src = src;
+          img.alt = '첨부한 사진 ' + (i + 1) + ' 미리보기';
+          wrap.appendChild(img);
+
+          var rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'journal-preview-remove';
+          rm.textContent = '×';
+          rm.setAttribute('aria-label', '사진 ' + (i + 1) + ' 빼기');
+          rm.addEventListener('click', function () {
+            draftPhotos.splice(i, 1);
+            renderPreviews();
+            hideFormMsg();
+          });
+          wrap.appendChild(rm);
+          previewsEl.appendChild(wrap);
+        });
+      }
+
+      function compressImage(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onerror = function () { reject(new Error('read')); };
+          reader.onload = function () {
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var w = img.naturalWidth || img.width;
+                var h = img.naturalHeight || img.height;
+                if (!w || !h) { reject(new Error('decode')); return; }
+                var scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+                var cw = Math.max(1, Math.round(w * scale));
+                var ch = Math.max(1, Math.round(h * scale));
+                var canvas = document.createElement('canvas');
+                canvas.width = cw;
+                canvas.height = ch;
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, cw, ch);
+                ctx.drawImage(img, 0, 0, cw, ch);
+                var dataUrl = canvas.toDataURL('image/jpeg', JPEG_QUALITY);
+                if (!/^data:image\/jpeg;base64,/i.test(dataUrl)) { reject(new Error('encode')); return; }
+                resolve(dataUrl);
+              } catch (err) {
+                reject(err);
+              }
+            };
+            img.onerror = function () { reject(new Error('decode')); };
+            img.src = String(reader.result);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function handleFiles(fileList) {
+        var files = Array.prototype.slice.call(fileList || []);
+        if (photosEl) photosEl.value = '';
+        if (!files.length) return;
+
+        var room = MAX_PHOTOS - draftPhotos.length;
+        if (room <= 0) {
+          showFormMsg('사진은 최대 ' + MAX_PHOTOS + '장까지 첨부할 수 있습니다. 빼실 사진을 먼저 지워 주세요.');
+          return;
+        }
+        var take = files.slice(0, room);
+        var extra = files.length - take.length;
+        var failed = 0;
+        hideFormMsg();
+
+        var chain = Promise.resolve();
+        take.forEach(function (file) {
+          chain = chain.then(function () {
+            if (!/^image\//i.test(file.type || '') && !/\.(jpe?g|png|gif|webp|bmp|heic|heif)$/i.test(file.name || '')) {
+              failed += 1;
+              return null;
+            }
+            return compressImage(file).then(function (dataUrl) {
+              if (draftPhotos.length < MAX_PHOTOS) draftPhotos.push(dataUrl);
+            }).catch(function () {
+              failed += 1;
+            });
+          });
+        });
+
+        chain.then(function () {
+          renderPreviews();
+          if (failed && extra) {
+            showFormMsg('사진을 읽지 못한 파일이 ' + failed + '개 있어요. 이미지 파일(JPG·PNG 등)만 첨부할 수 있으며, 사진은 최대 ' + MAX_PHOTOS + '장까지입니다.');
+          } else if (failed) {
+            showFormMsg('사진을 읽지 못한 파일이 ' + failed + '개 있어요. 이미지 파일(JPG·PNG 등)을 선택해 주세요.');
+          } else if (extra) {
+            showFormMsg('사진은 최대 ' + MAX_PHOTOS + '장까지 첨부할 수 있어서 앞의 ' + take.length + '장만 넣었습니다.');
+          }
+        });
+      }
+
+      function resetWriteForm() {
+        form.reset();
+        editIdEl.value = '';
+        draftPhotos = [];
+        renderPreviews();
+        hideFormMsg();
+        if (photosEl) photosEl.value = '';
+      }
+
+      function openWrite(id) {
+        resetWriteForm();
+        var entry = id ? findEntry(id) : null;
+        if (entry && entry.source === 'local') {
+          editIdEl.value = entry.id;
+          dateEl.value = entry.date;
+          titleEl.value = entry.title;
+          bodyEl.value = entry.body;
+          draftPhotos = entry.photos.slice(0, MAX_PHOTOS);
+          if (writeTitleEl) writeTitleEl.textContent = '기록 고치기';
+          if (writeEyebrowEl) writeEyebrowEl.textContent = 'EDIT ENTRY';
+          if (submitBtn) submitBtn.textContent = '수정 저장';
+        } else {
+          dateEl.value = journalToday();
+          if (writeTitleEl) writeTitleEl.textContent = '오늘의 기록 쓰기';
+          if (writeEyebrowEl) writeEyebrowEl.textContent = 'NEW ENTRY';
+          if (submitBtn) submitBtn.textContent = '저장하기';
+        }
+        renderPreviews();
+        writeModal.hidden = false;
+        syncBodyLock();
+        window.setTimeout(function () {
+          if (titleEl) titleEl.focus();
+        }, 30);
+      }
+
+      function closeWrite() {
+        if (writeModal.hidden) return;
+        writeModal.hidden = true;
+        resetWriteForm();
+        syncBodyLock();
+        if (writeOpenBtn) writeOpenBtn.focus();
+      }
+
+      /* ---------- detail (lightbox) modal ---------- */
+
+      function openView(id) {
+        var entry = findEntry(id);
+        if (!entry) return;
+        currentViewId = entry.id;
+
+        viewDate.dateTime = entry.date;
+        viewDate.textContent = formatDateDisplay(entry.date);
+        viewBadge.className = 'journal-badge ' + (entry.source === 'local' ? 'is-local' : 'is-perm');
+        viewBadge.textContent = entry.source === 'local' ? '이 기기 저장' : '영구 보관';
+        viewTitle.textContent = entry.title || '(제목 없음)';
+        viewBody.textContent = entry.body || '';
+
+        viewPhotos.textContent = '';
+        entry.photos.forEach(function (src, i) {
+          var img = document.createElement('img');
+          img.src = src;
+          img.alt = (entry.title || '기록') + ' 사진 ' + (i + 1);
+          viewPhotos.appendChild(img);
+        });
+
+        viewActions.hidden = entry.source !== 'local';
+        viewModal.hidden = false;
+        syncBodyLock();
+        var dialog = viewModal.querySelector('.journal-dialog');
+        if (dialog) dialog.scrollTop = 0;
+        var closeBtn = viewModal.querySelector('.journal-close');
+        if (closeBtn) window.setTimeout(function () { closeBtn.focus(); }, 30);
+      }
+
+      function closeView() {
+        if (viewModal.hidden) return;
+        viewModal.hidden = true;
+        currentViewId = null;
+        syncBodyLock();
+      }
+
+      function deleteEntry(id) {
+        var entry = null;
+        for (var i = 0; i < localEntries.length; i++) {
+          if (localEntries[i].id === id) { entry = localEntries[i]; break; }
+        }
+        if (!entry) return;
+        var ok = window.confirm('이 기록을 삭제할까요?\n「' + (entry.title || '기록') + '」\n이 기기에 저장된 글만 삭제되며 되돌릴 수 없습니다.');
+        if (!ok) return;
+
+        var next = localEntries.filter(function (e) { return e.id !== id; });
+        var res = persistLocal(next);
+        if (!res.ok) {
+          if (currentViewId === id) closeView();
+          render();
+          setNote('삭제한 내용을 저장하지 못했습니다. 다시 시도해 주세요.', true);
+          return;
+        }
+        localEntries = next;
+        if (currentViewId === id) closeView();
+        render();
+        setNote('기록을 삭제했습니다.');
+      }
+
+      /* ---------- events ---------- */
+
+      if (writeOpenBtn) {
+        writeOpenBtn.addEventListener('click', function () { openWrite(null); });
+      }
+
+      if (formCancel) formCancel.addEventListener('click', closeWrite);
+
+      if (photosEl) {
+        photosEl.addEventListener('change', function () { handleFiles(photosEl.files); });
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var date = String(dateEl.value || '').trim();
+        var title = String(titleEl.value || '').trim();
+        var body = String(bodyEl.value || '').replace(/\s+$/, '');
+
+        if (!isValidDateString(date)) { showFormMsg('날짜를 선택해 주세요.'); dateEl.focus(); return; }
+        if (!title) { showFormMsg('제목을 입력해 주세요.'); titleEl.focus(); return; }
+
+        var editId = editIdEl.value;
+        var now = new Date().toISOString();
+        var next;
+        var savedEntry;
+
+        if (editId) {
+          var found = null;
+          next = localEntries.map(function (e) {
+            if (e.id !== editId) return e;
+            found = {
+              id: e.id,
+              date: date,
+              title: title.slice(0, 80),
+              body: body.slice(0, 4000),
+              photos: draftPhotos.slice(0, MAX_PHOTOS),
+              source: 'local',
+              createdAt: e.createdAt || now,
+              updatedAt: now
+            };
+            return found;
+          });
+          if (!found) { showFormMsg('수정할 글을 찾지 못했습니다. 창을 닫았다가 다시 열어 주세요.'); return; }
+          savedEntry = found;
+        } else {
+          savedEntry = {
+            id: 'local-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            date: date,
+            title: title.slice(0, 80),
+            body: body.slice(0, 4000),
+            photos: draftPhotos.slice(0, MAX_PHOTOS),
+            source: 'local',
+            createdAt: now,
+            updatedAt: now
+          };
+          next = [savedEntry].concat(localEntries);
+        }
+
+        var res = persistLocal(next);
+        if (!res.ok) {
+          if (res.quota) {
+            showFormMsg('이 브라우저의 저장 공간이 가득 차서 저장하지 못했습니다. 사진을 1장 줄이거나, 「내 기기 글 백업(JSON)」으로 백업한 뒤 오래된 글을 삭제해 보세요.');
+          } else {
+            showFormMsg('이 브라우저에 저장하지 못했습니다. 시크릿(비공개) 창이거나 저장 공간이 막혀 있으면 저장할 수 없습니다.');
+          }
+          return;
+        }
+
+        localEntries = next;
+        var month = monthKey(savedEntry.date);
+        if (activeMonth !== 'all' && activeMonth !== month) activeMonth = month;
+
+        var wasEdit = !!editId;
+        writeModal.hidden = true;
+        resetWriteForm();
+        syncBodyLock();
+        render(savedEntry.id);
+
+        var cards = listEl.querySelectorAll('.journal-card');
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].dataset.id === savedEntry.id) {
+            try { cards[i].scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { cards[i].scrollIntoView(); }
+            break;
+          }
+        }
+        setNote(wasEdit ? '기록을 고쳤습니다.' : '이 기기에 기록을 저장했습니다.');
+      });
+
+      listEl.addEventListener('click', function (ev) {
+        var target = ev.target;
+        var actionEl = target && target.closest ? target.closest('[data-journal-action]') : null;
+        if (actionEl) {
+          var action = actionEl.dataset.journalAction;
+          var id = actionEl.dataset.id;
+          if (action === 'edit') { openWrite(id); return; }
+          if (action === 'delete') { deleteEntry(id); return; }
+          if (action === 'open') { openView(id); return; }
+        }
+        var card = target && target.closest ? target.closest('.journal-card') : null;
+        if (card) openView(card.dataset.id);
+      });
+
+      if (monthsEl) {
+        monthsEl.addEventListener('click', function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest('.filter-btn') : null;
+          if (!btn || !btn.dataset.month) return;
+          activeMonth = btn.dataset.month;
+          render();
+        });
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('.sort-btn')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sortOrder = btn.dataset.sort === 'asc' ? 'asc' : 'desc';
+          Array.prototype.slice.call(document.querySelectorAll('.sort-btn')).forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          render();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-journal-close]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.dataset.journalClose === 'write') closeWrite();
+          else closeView();
+        });
+      });
+
+      if (viewEdit) {
+        viewEdit.addEventListener('click', function () {
+          var id = currentViewId;
+          if (!id) return;
+          closeView();
+          openWrite(id);
+        });
+      }
+
+      if (viewDelete) {
+        viewDelete.addEventListener('click', function () {
+          var id = currentViewId;
+          if (id) deleteEntry(id);
+        });
+      }
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Escape' && ev.key !== 'Esc') return;
+        if (!viewModal.hidden) closeView();
+        else if (!writeModal.hidden) closeWrite();
+      });
+
+      /* ---------- backup / restore (local entries only) ---------- */
+
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () {
+          if (!localEntries.length) {
+            setNote('내보낼 기기 글이 아직 없습니다.', true);
+            return;
+          }
+          var payload = {
+            app: 'kwansoo-journal-backup',
+            exported: new Date().toISOString(),
+            entries: localEntries
+          };
+          var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'kwansoo-journal-backup-' + journalToday() + '.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          setNote('기기 글 ' + localEntries.length + '개를 JSON 파일로 내보냈습니다.');
+        });
+      }
+
+      if (importBtn && importInput) {
+        importBtn.addEventListener('click', function () {
+          importInput.value = '';
+          importInput.click();
+        });
+        importInput.addEventListener('change', function () {
+          var file = importInput.files && importInput.files[0];
+          importInput.value = '';
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onerror = function () { setNote('백업 파일을 읽지 못했습니다.', true); };
+          reader.onload = function () {
+            var parsed;
+            try {
+              parsed = JSON.parse(String(reader.result));
+            } catch (err) {
+              setNote('백업 파일을 읽지 못했습니다. 내보낸 JSON 파일인지 확인해 주세요.', true);
+              return;
+            }
+            var incoming = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
+            if (!incoming) { setNote('백업 파일 형식이 올바르지 않습니다.', true); return; }
+
+            var map = {};
+            var order = localEntries.slice();
+            localEntries.forEach(function (e) { map[e.id] = e; });
+            var added = 0, updated = 0, skipped = 0;
+            incoming.forEach(function (raw, i) {
+              var e = normalizeLocalEntry(raw, 'import-' + Date.now().toString(36) + '-' + i);
+              if (!e) { skipped += 1; return; }
+              if (map[e.id]) {
+                updated += 1;
+                order = order.map(function (o) { return o.id === e.id ? e : o; });
+              } else {
+                added += 1;
+                order.push(e);
+              }
+              map[e.id] = e;
+            });
+            if (!added && !updated) { setNote('불러올 수 있는 기록이 없었습니다.', true); return; }
+
+            var res = persistLocal(order);
+            if (!res.ok) {
+              setNote(res.quota ? '저장 공간이 부족해 백업을 불러오지 못했습니다. 사진이 큰 기록은 나누어 불러와 보세요.' : '백업을 저장하지 못했습니다.', true);
+              return;
+            }
+            localEntries = order;
+            render();
+            setNote('백업에서 ' + (added + updated) + '개의 글을 불러왔습니다. (새 글 ' + added + '개' + (updated ? ', 덮어쓴 글 ' + updated + '개' : '') + (skipped ? ', 건너뜀 ' + skipped + '개' : '') + ')');
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      /* ---------- load ---------- */
+
+      function setGithubEntries(data) {
+        var list = data && Array.isArray(data.entries) ? data.entries : [];
+        githubEntries = [];
+        list.forEach(function (raw, i) {
+          var e = normalizeGithubEntry(raw, i);
+          if (e) githubEntries.push(e);
+        });
+      }
+
+      localEntries = loadLocalJournal();
+      setGithubEntries(FALLBACK_JOURNAL);
+      render();
+
+      if (window.fetch) {
+        fetch('./journal.json', { cache: 'no-store' })
+          .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+          .then(function (data) { setGithubEntries(data); render(); })
+          .catch(function () { /* keep the baked-in starter entry when offline */ });
+      }
     })();
   </script>
 </body>
