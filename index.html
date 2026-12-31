@@ -746,7 +746,7 @@
     .hero {
       position: relative;
       isolation: isolate;
-      padding: clamp(44px, 6.5vw, 92px) 0 clamp(48px, 6vw, 80px);
+      padding: clamp(72px, 8vw, 132px) 0;
       background-color: #3A5548;
       background-image:
         linear-gradient(180deg, rgba(248, 247, 244, 0.92) 0%, rgba(248, 247, 244, 0.42) 8%, rgba(248, 247, 244, 0) 20%, rgba(18, 36, 29, 0.16) 42%, rgba(18, 36, 29, 0.12) 66%, rgba(248, 247, 244, 0.34) 84%, rgba(248, 247, 244, 0.88) 95%, var(--paper) 100%),
@@ -925,16 +925,6 @@
       background: var(--gold);
     }
 
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
     .pill {
       display: inline-flex;
       align-items: center;
@@ -960,30 +950,6 @@
       border-radius: 50%;
       background: var(--gold);
       flex: none;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 0;
-    }
-
-    .hero .btn-subtle {
-      background: rgba(248, 247, 244, 0.88);
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-      border-color: rgba(47, 93, 80, 0.26);
-      color: var(--forest-deep);
-      box-shadow: 0 8px 20px -14px rgba(15, 30, 24, 0.5);
-    }
-
-    .hero .btn-subtle:hover {
-      background: rgba(248, 247, 244, 0.98);
-      border-color: var(--forest);
-      color: var(--forest);
     }
 
     /* ---------- Archive ---------- */
@@ -1483,7 +1449,7 @@
       .brand { font-size: 1.2rem; }
       .nav { gap: 16px; }
       .nav-link { font-size: 0.9rem; padding: 6px 1px; }
-      .hero { padding-top: 32px; padding-bottom: 44px; background-position: center top, center 45%; }
+      .hero { padding-top: 40px; padding-bottom: 40px; background-position: center top, center 45%; }
       .hero-frame { border-radius: 20px; }
       .hero-frame::before { border-radius: 15px; }
       .hero-viewport { border-radius: 12px; height: clamp(228px, 58vw, 300px); }
@@ -1614,14 +1580,6 @@
               <button class="hero-dot" type="button" aria-label="5번째 사진 보기"></button>
               <button class="hero-dot" type="button" aria-label="6번째 사진 보기"></button>
             </div>
-          </div>
-          <div class="hero-actions">
-            <ul class="hero-pills" aria-label="다루는 주제">
-              <li class="pill">골프 노트</li>
-              <li class="pill">경제·시황 메모</li>
-              <li class="pill">영어 한 줄</li>
-            </ul>
-            <a class="btn btn-subtle" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer">Google 캘린더 열기 <span class="btn-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
