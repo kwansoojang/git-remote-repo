@@ -2278,6 +2278,201 @@
       .nav-link { font-size: 0.88rem; padding: 4px 1px; }
     }
 
+    /* ---------- Site lock ---------- */
+    html.lock-closed,
+    html.lock-closed body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    html.lock-closed body > header,
+    html.lock-closed body > main,
+    html.lock-closed body > footer,
+    html.lock-closed body > .journal-modal,
+    html.lock-closed body > .journal-toast {
+      display: none !important;
+    }
+
+    .site-lock { display: none; }
+
+    html.lock-closed .site-lock {
+      display: flex;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(720px 420px at 14% -6%, rgba(176, 141, 87, 0.14), transparent 62%),
+        radial-gradient(640px 380px at 92% 4%, rgba(47, 93, 80, 0.10), transparent 60%);
+    }
+
+    .lock-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      padding: clamp(30px, 5vw, 42px) clamp(22px, 4vw, 36px) clamp(28px, 4vw, 34px);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      box-shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 30px 60px -34px rgba(20, 40, 32, 0.42);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .lock-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--forest), var(--gold));
+    }
+
+    .lock-card.is-shake { animation: lockShake 0.42s ease; }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-7px); }
+      36% { transform: translateX(6px); }
+      56% { transform: translateX(-4px); }
+      76% { transform: translateX(2px); }
+    }
+
+    .lock-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--forest);
+    }
+
+    .lock-brand::before,
+    .lock-brand::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex: none;
+    }
+
+    .lock-title {
+      margin: 0 0 24px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.3rem, 3.2vw, 1.55rem);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .lock-input {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #FCFBF8;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-align: center;
+      line-height: 1.4;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lock-input::placeholder {
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: #9AA29C;
+    }
+
+    .lock-input:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.14);
+    }
+
+    .lock-remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .lock-remember input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+
+    .lock-msg {
+      margin: 12px 0 0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #A3463A;
+    }
+
+    .lock-msg[hidden] { display: none; }
+
+    .lock-submit {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px 22px;
+      font-size: 1rem;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .footer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-lock {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 2px;
+      border: 0;
+      background: transparent;
+      color: var(--muted-2);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .footer-lock:hover { color: var(--forest); opacity: 1; }
+    .footer-lock svg { flex: none; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -2286,8 +2481,33 @@
       }
     }
   </style>
+  <script>
+    (function () {
+      var unlocked = false;
+      try {
+        unlocked = window.localStorage.getItem('kwansoo_site_lock_v1') === '1' || window.sessionStorage.getItem('kwansoo_site_lock_session_v1') === '1';
+      } catch (err) { unlocked = false; }
+      document.documentElement.classList.add(unlocked ? 'lock-open' : 'lock-closed');
+    })();
+  </script>
 </head>
 <body id="top">
+
+  <!-- Site lock -->
+  <div class="site-lock" id="site-lock" role="dialog" aria-modal="true" aria-labelledby="lock-title" aria-hidden="true">
+    <form class="lock-card" id="lock-form" novalidate>
+      <p class="lock-brand">장관수 — 라이프 노트</p>
+      <h1 class="lock-title" id="lock-title">비밀번호를 입력해 주세요</h1>
+      <label class="sr-only" for="lock-code">비밀번호</label>
+      <input class="lock-input" id="lock-code" name="code" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호" maxlength="16" aria-describedby="lock-msg" />
+      <label class="lock-remember" for="lock-remember">
+        <input type="checkbox" id="lock-remember" checked />
+        <span>이 기기에서 기억하기</span>
+      </label>
+      <p class="lock-msg" id="lock-msg" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary lock-submit" id="lock-submit">열기</button>
+    </form>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -2545,10 +2765,16 @@
     <div class="container footer-inner">
       <p class="footer-copy">© 2026 Kwansoo Jang</p>
       <p class="footer-note">Life Notes — 천천히 쌓아 가는 기록</p>
+      <div class="footer-actions">
       <a class="footer-link" href="https://github.com/kwansoojang" target="_blank" rel="noopener noreferrer" aria-label="GitHub @kwansoojang (새 창에서 열기)">
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.002 8.002 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         <span>GitHub <span class="footer-handle">@kwansoojang</span></span>
       </a>
+      <button type="button" class="footer-lock" id="site-lock-btn" aria-label="홈페이지 다시 잠그기">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+        <span>잠금</span>
+      </button>
+      </div>
     </div>
   </footer>
 
@@ -4344,6 +4570,132 @@
           .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
           .then(function (data) { setGithubEntries(data); render(); })
           .catch(function () { /* keep the baked-in starter entry when offline */ });
+      }
+    })();
+  </script>
+
+  <script>
+    // Site lock (client-side gate): only the SHA-256 digest of the code is stored here.
+    (function () {
+      var CODE_HASH = 'bf259ad292b0c89077d4c6fff05f3c8ba74bded07719b9f7808022ce1bbb977d';
+      var REMEMBER_KEY = 'kwansoo_site_lock_v1';
+      var SESSION_KEY = 'kwansoo_site_lock_session_v1';
+
+      var root = document.documentElement;
+      var lockEl = document.getElementById('site-lock');
+      var form = document.getElementById('lock-form');
+      var input = document.getElementById('lock-code');
+      var rememberEl = document.getElementById('lock-remember');
+      var msgEl = document.getElementById('lock-msg');
+      var submitEl = document.getElementById('lock-submit');
+      var relockBtn = document.getElementById('site-lock-btn');
+
+      if (!lockEl || !form || !input) return;
+
+      function showMsg(text) {
+        if (!msgEl) return;
+        msgEl.textContent = text || '';
+        msgEl.hidden = !text;
+      }
+
+      function sha256Hex(text) {
+        if (!(window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') || typeof TextEncoder === 'undefined') {
+          return null;
+        }
+        var bytes = new TextEncoder().encode(text);
+        return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+          var arr = new Uint8Array(buf);
+          var hex = '';
+          for (var i = 0; i < arr.length; i++) hex += ('0' + arr[i].toString(16)).slice(-2);
+          return hex;
+        });
+      }
+
+      function setOpenState(open) {
+        root.classList.toggle('lock-closed', !open);
+        root.classList.toggle('lock-open', open);
+        lockEl.setAttribute('aria-hidden', open ? 'true' : 'false');
+        document.body.style.overflow = open ? '' : 'hidden';
+      }
+
+      function unlock(remember) {
+        try {
+          if (remember) {
+            window.localStorage.setItem(REMEMBER_KEY, '1');
+            window.sessionStorage.removeItem(SESSION_KEY);
+          } else {
+            window.sessionStorage.setItem(SESSION_KEY, '1');
+            window.localStorage.removeItem(REMEMBER_KEY);
+          }
+        } catch (err) {}
+        input.value = '';
+        showMsg('');
+        setOpenState(true);
+      }
+
+      function lock() {
+        try {
+          window.localStorage.removeItem(REMEMBER_KEY);
+          window.sessionStorage.removeItem(SESSION_KEY);
+        } catch (err) {}
+        input.value = '';
+        showMsg('');
+        if (rememberEl) rememberEl.checked = true;
+        setOpenState(false);
+        try { window.scrollTo(0, 0); } catch (err) {}
+        setTimeout(function () { try { input.focus(); } catch (err) {} }, 30);
+      }
+
+      function shake() {
+        form.classList.remove('is-shake');
+        void form.offsetWidth;
+        form.classList.add('is-shake');
+      }
+
+      form.addEventListener('animationend', function () { form.classList.remove('is-shake'); });
+
+      var busy = false;
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (busy) return;
+        var value = String(input.value || '').trim();
+        if (!value) {
+          showMsg('비밀번호를 입력해 주세요.');
+          shake();
+          input.focus();
+          return;
+        }
+        var digest = sha256Hex(value);
+        if (!digest) {
+          showMsg('이 브라우저에서는 보안 연결(https)에서만 비밀번호를 확인할 수 있습니다. 주소가 https://로 시작하는지 확인해 주세요.');
+          return;
+        }
+        busy = true;
+        if (submitEl) submitEl.disabled = true;
+        digest.then(function (hex) {
+          busy = false;
+          if (submitEl) submitEl.disabled = false;
+          if (hex === CODE_HASH) {
+            unlock(!!(rememberEl && rememberEl.checked));
+          } else {
+            showMsg('비밀번호가 맞지 않습니다.');
+            shake();
+            input.value = '';
+            input.focus();
+          }
+        }).catch(function () {
+          busy = false;
+          if (submitEl) submitEl.disabled = false;
+          showMsg('비밀번호를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        });
+      });
+
+      if (relockBtn) relockBtn.addEventListener('click', function () { lock(); });
+
+      var isOpen = root.classList.contains('lock-open');
+      setOpenState(isOpen);
+      if (!isOpen) {
+        setTimeout(function () { try { input.focus(); } catch (err) {} }, 60);
       }
     })();
   </script>
