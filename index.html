@@ -1390,6 +1390,7 @@
     }
 
     .journal-badge.is-perm { background: rgba(47, 93, 80, 0.08); color: var(--forest); }
+    .journal-badge.is-perm.is-edited { background: rgba(176, 141, 87, 0.14); color: var(--gold-text); }
     .journal-badge.is-local { background: rgba(176, 141, 87, 0.15); color: #7A5E33; }
 
     .journal-card-title {
@@ -1494,10 +1495,14 @@
       flex-wrap: wrap;
       gap: 6px 10px;
       margin-top: 26px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(47, 93, 80, 0.14);
-      font-size: 0.8rem;
-      color: var(--muted-2);
+      padding: 11px 16px;
+      border: 1px solid rgba(47, 93, 80, 0.12);
+      border-radius: 14px;
+      background: rgba(248, 247, 244, 0.82);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+      font-size: 0.82rem;
+      color: var(--ink-soft);
     }
 
     .journal-link-btn {
@@ -1507,23 +1512,24 @@
       background: none;
       padding: 2px 0;
       font-family: inherit;
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #35544A;
       text-decoration: underline;
-      text-decoration-color: rgba(95, 104, 98, 0.35);
+      text-decoration-color: rgba(47, 93, 80, 0.45);
       text-underline-offset: 3px;
       cursor: pointer;
       transition: color 0.2s ease;
     }
 
-    .journal-link-btn:hover { color: var(--forest); }
+    .journal-link-btn:hover { color: var(--forest-deep); }
     .journal-backup.is-muted #journal-export { opacity: 0.55; }
     .journal-backup-sep { color: var(--gold); }
 
     .journal-backup-note {
       margin-left: auto;
-      font-size: 0.78rem;
-      color: var(--muted-2);
+      font-size: 0.79rem;
+      color: var(--ink-soft);
     }
 
     .journal-backup-note.is-error { color: #A3463A; }
@@ -1821,6 +1827,29 @@
     }
 
     .journal-view-actions[hidden] { display: none; }
+
+    .journal-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 260;
+      max-width: min(540px, calc(100vw - 28px));
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(31, 54, 47, 0.94);
+      color: #F6F3EC;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      text-align: center;
+      word-break: keep-all;
+      box-shadow: 0 12px 30px -10px rgba(10, 20, 16, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .journal-toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* ---------- Buttons ---------- */
     .btn {
@@ -2518,6 +2547,8 @@
     </div>
   </div>
 
+  <div class="journal-toast" id="journal-toast" role="status" aria-live="polite"></div>
+
   <script>
     (function () {
       // Daily vocabulary notebook
@@ -3066,6 +3097,7 @@
     // Daily journal (일상 기록): journal.json (영구 보관) + localStorage (이 기기 저장)
     (function () {
       var JOURNAL_KEY = 'kwansoo_journal_local_v1';
+      var OVERRIDES_KEY = 'kwansoo_journal_overrides_v1';
       var MAX_PHOTOS = 2;
       var MAX_SIDE = 1200;
       var JPEG_QUALITY = 0.78;
@@ -3119,16 +3151,20 @@
       var viewActions = document.getElementById('journal-view-actions');
       var viewEdit = document.getElementById('journal-view-edit');
       var viewDelete = document.getElementById('journal-view-delete');
+      var toastEl = document.getElementById('journal-toast');
 
       if (!listEl || !form || !writeModal || !viewModal) return;
 
+      var githubBase = [];
       var githubEntries = [];
       var localEntries = [];
+      var overrides = { edits: {}, hidden: [] };
       var activeMonth = 'all';
       var sortOrder = 'desc';
       var draftPhotos = [];
       var currentViewId = null;
       var noteTimer = null;
+      var toastTimer = null;
 
       /* ---------- helpers ---------- */
 
@@ -3238,6 +3274,90 @@
         }
       }
 
+      /* ---------- 영구 보관 글 이 기기 수정/숨김 (overrides) ---------- */
+
+      function isPlainKey(k) {
+        return typeof k === 'string' && k !== '' && k !== '__proto__' && k !== 'constructor' && k !== 'prototype';
+      }
+
+      function normalizeOverrideEdit(raw) {
+        if (!raw || !isValidDateString(raw.date)) return null;
+        var title = typeof raw.title === 'string' ? raw.title.trim() : '';
+        var body = typeof raw.body === 'string' ? raw.body.replace(/\s+$/, '') : '';
+        var photos = cleanPhotos(raw.photos);
+        if (!title && !body && !photos.length) return null;
+        return {
+          date: raw.date,
+          title: title.slice(0, 80),
+          body: body.slice(0, 4000),
+          photos: photos,
+          updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : ''
+        };
+      }
+
+      function loadOverrides() {
+        var out = { edits: {}, hidden: [] };
+        try {
+          var raw = window.localStorage.getItem(OVERRIDES_KEY);
+          if (!raw) return out;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return out;
+          var edits = parsed.edits && typeof parsed.edits === 'object' ? parsed.edits : {};
+          Object.keys(edits).forEach(function (id) {
+            if (!isPlainKey(id)) return;
+            var e = normalizeOverrideEdit(edits[id]);
+            if (e) out.edits[id] = e;
+          });
+          if (Array.isArray(parsed.hidden)) {
+            parsed.hidden.forEach(function (id) {
+              if (isPlainKey(id) && out.hidden.indexOf(id) === -1) out.hidden.push(id);
+            });
+          }
+        } catch (err) { /* ignore broken overrides */ }
+        return out;
+      }
+
+      function persistOverrides() {
+        try {
+          window.localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+          return { ok: true };
+        } catch (err) {
+          var name = err && err.name ? String(err.name) : '';
+          var code = err && err.code;
+          var quota = name === 'QuotaExceededError' || name === 'NS_ERROR_DOM_QUOTA_REACHED' || code === 22 || code === 1014;
+          return { ok: false, quota: quota };
+        }
+      }
+
+      function hasOverrides() {
+        return Object.keys(overrides.edits).length > 0 || overrides.hidden.length > 0;
+      }
+
+      function rebuildGithubEntries() {
+        var hiddenMap = {};
+        overrides.hidden.forEach(function (id) { hiddenMap[id] = 1; });
+        var out = [];
+        githubBase.forEach(function (e) {
+          if (hiddenMap[e.id]) return;
+          var ed = Object.prototype.hasOwnProperty.call(overrides.edits, e.id) ? overrides.edits[e.id] : null;
+          if (ed) {
+            out.push({
+              id: e.id,
+              date: ed.date,
+              title: ed.title,
+              body: ed.body,
+              photos: ed.photos.slice(0, MAX_PHOTOS),
+              source: 'github',
+              edited: true,
+              updatedAt: ed.updatedAt
+            });
+          } else {
+            out.push(e);
+          }
+        });
+        githubEntries = out;
+      }
+
       /* ---------- rendering ---------- */
 
       function allEntries() {
@@ -3272,10 +3392,20 @@
         return arr;
       }
 
-      function buildBadge(source) {
+      function badgeClass(entry) {
+        if (entry.source === 'local') return 'is-local';
+        return entry.edited ? 'is-perm is-edited' : 'is-perm';
+      }
+
+      function badgeLabel(entry) {
+        if (entry.source === 'local') return '이 기기 저장';
+        return entry.edited ? '영구 보관 · 수정됨' : '영구 보관';
+      }
+
+      function buildBadge(entry) {
         var b = document.createElement('span');
-        b.className = 'journal-badge ' + (source === 'local' ? 'is-local' : 'is-perm');
-        b.textContent = source === 'local' ? '이 기기 저장' : '영구 보관';
+        b.className = 'journal-badge ' + badgeClass(entry);
+        b.textContent = badgeLabel(entry);
         return b;
       }
 
@@ -3305,7 +3435,7 @@
           meta.appendChild(chip);
         }
         top.appendChild(meta);
-        top.appendChild(buildBadge(entry.source));
+        top.appendChild(buildBadge(entry));
         bodyWrap.appendChild(top);
 
         var h = document.createElement('h4');
@@ -3374,7 +3504,23 @@
         if (!noteEl) return;
         if (noteEl.dataset.custom === '1') return;
         noteEl.classList.remove('is-error');
-        noteEl.textContent = localEntries.length ? '이 기기에 저장된 글 ' + localEntries.length + '개' : '';
+        var parts = [];
+        if (localEntries.length) parts.push('이 기기에 저장된 글 ' + localEntries.length + '개');
+        var editCount = Object.keys(overrides.edits).length;
+        var hiddenCount = overrides.hidden.length;
+        if (editCount) parts.push('영구 보관 수정본 ' + editCount + '개');
+        if (hiddenCount) parts.push('이 기기에서 숨긴 글 ' + hiddenCount + '개');
+        noteEl.textContent = parts.join(' · ');
+      }
+
+      function showToast(text) {
+        if (!toastEl) { setNote(text); return; }
+        toastEl.textContent = text;
+        toastEl.classList.add('is-show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 8000);
       }
 
       function setNote(text, isError) {
@@ -3446,7 +3592,7 @@
         }
 
         if (countEl) countEl.textContent = filtered.length + '개의 기록';
-        if (backupEl) backupEl.classList.toggle('is-muted', localEntries.length === 0);
+        if (backupEl) backupEl.classList.toggle('is-muted', localEntries.length === 0 && !hasOverrides());
         updateStorageNote();
       }
 
@@ -3589,6 +3735,15 @@
           if (writeTitleEl) writeTitleEl.textContent = '기록 고치기';
           if (writeEyebrowEl) writeEyebrowEl.textContent = 'EDIT ENTRY';
           if (submitBtn) submitBtn.textContent = '수정 저장';
+        } else if (entry && entry.source === 'github') {
+          editIdEl.value = entry.id;
+          dateEl.value = entry.date;
+          titleEl.value = entry.title;
+          bodyEl.value = entry.body;
+          draftPhotos = entry.photos.slice(0, MAX_PHOTOS);
+          if (writeTitleEl) writeTitleEl.textContent = '영구 보관 기록 고치기';
+          if (writeEyebrowEl) writeEyebrowEl.textContent = 'EDIT PERMANENT ENTRY';
+          if (submitBtn) submitBtn.textContent = '수정 저장';
         } else {
           dateEl.value = journalToday();
           if (writeTitleEl) writeTitleEl.textContent = '오늘의 기록 쓰기';
@@ -3620,8 +3775,8 @@
 
         viewDate.dateTime = entry.date;
         viewDate.textContent = formatDateDisplay(entry.date);
-        viewBadge.className = 'journal-badge ' + (entry.source === 'local' ? 'is-local' : 'is-perm');
-        viewBadge.textContent = entry.source === 'local' ? '이 기기 저장' : '영구 보관';
+        viewBadge.className = 'journal-badge ' + badgeClass(entry);
+        viewBadge.textContent = badgeLabel(entry);
         viewTitle.textContent = entry.title || '(제목 없음)';
         viewBody.textContent = entry.body || '';
 
@@ -3633,7 +3788,7 @@
           viewPhotos.appendChild(img);
         });
 
-        viewActions.hidden = entry.source !== 'local';
+        viewActions.hidden = false;
         viewModal.hidden = false;
         syncBodyLock();
         var dialog = viewModal.querySelector('.journal-dialog');
@@ -3649,7 +3804,39 @@
         syncBodyLock();
       }
 
+      function scrollToCard(id) {
+        var cards = listEl.querySelectorAll('.journal-card');
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].dataset.id === id) {
+            try { cards[i].scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { cards[i].scrollIntoView(); }
+            break;
+          }
+        }
+      }
+
       function deleteEntry(id) {
+        var target = findEntry(id);
+        if (!target) return;
+
+        if (target.source === 'github') {
+          var okHide = window.confirm('이 기록을 이 기기 화면에서 삭제(숨김)할까요?\n(모든 기기에서 완전히 지우려면 비서님께 말씀해 주세요.)');
+          if (!okHide) return;
+          if (overrides.hidden.indexOf(id) === -1) overrides.hidden.push(id);
+          var ores = persistOverrides();
+          if (!ores.ok) {
+            overrides.hidden = overrides.hidden.filter(function (x) { return x !== id; });
+            if (currentViewId === id) closeView();
+            render();
+            setNote('삭제한 내용을 저장하지 못했습니다. 다시 시도해 주세요.', true);
+            return;
+          }
+          rebuildGithubEntries();
+          if (currentViewId === id) closeView();
+          render();
+          showToast('이 기기 화면에서 숨겼어요. 모든 기기에서 완전히 지우려면 비서님께 말씀해 주세요.');
+          return;
+        }
+
         var entry = null;
         for (var i = 0; i < localEntries.length; i++) {
           if (localEntries[i].id === id) { entry = localEntries[i]; break; }
@@ -3699,6 +3886,41 @@
         var savedEntry;
 
         if (editId) {
+          var targetEntry = findEntry(editId);
+          if (!targetEntry) { showFormMsg('수정할 글을 찾지 못했습니다. 창을 닫았다가 다시 열어 주세요.'); return; }
+
+          if (targetEntry.source === 'github') {
+            var prevEdit = Object.prototype.hasOwnProperty.call(overrides.edits, editId) ? overrides.edits[editId] : null;
+            overrides.edits[editId] = {
+              date: date,
+              title: title.slice(0, 80),
+              body: body.slice(0, 4000),
+              photos: draftPhotos.slice(0, MAX_PHOTOS),
+              updatedAt: now
+            };
+            var ores = persistOverrides();
+            if (!ores.ok) {
+              if (prevEdit) overrides.edits[editId] = prevEdit; else delete overrides.edits[editId];
+              if (ores.quota) {
+                showFormMsg('이 브라우저의 저장 공간이 가득 차서 수정본을 저장하지 못했습니다. 사진을 1장 줄이거나, 「내 기기 글 백업(JSON)」으로 백업한 뒤 다시 시도해 주세요.');
+              } else {
+                showFormMsg('이 브라우저에 수정본을 저장하지 못했습니다. 시크릿(비공개) 창이거나 저장 공간이 막혀 있으면 저장할 수 없습니다.');
+              }
+              return;
+            }
+            rebuildGithubEntries();
+            var gMonth = monthKey(date);
+            if (activeMonth !== 'all' && activeMonth !== gMonth) activeMonth = gMonth;
+            writeModal.hidden = true;
+            resetWriteForm();
+            syncBodyLock();
+            render(editId);
+            scrollToCard(editId);
+            showToast('이 기기에 수정본이 저장됐어요. 모든 기기에도 영구 반영하려면 「내 기기 글 백업(JSON)」을 비서님께 보내 주세요.');
+            setNote('이 기기에 수정본이 저장됐습니다.');
+            return;
+          }
+
           var found = null;
           next = localEntries.map(function (e) {
             if (e.id !== editId) return e;
@@ -3749,14 +3971,7 @@
         resetWriteForm();
         syncBodyLock();
         render(savedEntry.id);
-
-        var cards = listEl.querySelectorAll('.journal-card');
-        for (var i = 0; i < cards.length; i++) {
-          if (cards[i].dataset.id === savedEntry.id) {
-            try { cards[i].scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { cards[i].scrollIntoView(); }
-            break;
-          }
-        }
+        scrollToCard(savedEntry.id);
         setNote(wasEdit ? '기록을 고쳤습니다.' : '이 기기에 기록을 저장했습니다.');
       });
 
@@ -3824,18 +4039,24 @@
         else if (!writeModal.hidden) closeWrite();
       });
 
-      /* ---------- backup / restore (local entries only) ---------- */
+      /* ---------- backup / restore (local entries + permanent-entry overrides) ---------- */
 
       if (exportBtn) {
         exportBtn.addEventListener('click', function () {
-          if (!localEntries.length) {
+          var editCount = Object.keys(overrides.edits).length;
+          var hiddenCount = overrides.hidden.length;
+          if (!localEntries.length && !editCount && !hiddenCount) {
             setNote('내보낼 기기 글이 아직 없습니다.', true);
             return;
           }
           var payload = {
             app: 'kwansoo-journal-backup',
             exported: new Date().toISOString(),
-            entries: localEntries
+            entries: localEntries,
+            overrides: {
+              edits: overrides.edits,
+              hidden: overrides.hidden.slice()
+            }
           };
           var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
           var url = URL.createObjectURL(blob);
@@ -3846,7 +4067,11 @@
           a.click();
           a.remove();
           window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-          setNote('기기 글 ' + localEntries.length + '개를 JSON 파일로 내보냈습니다.');
+          var bits = [];
+          if (localEntries.length) bits.push('기기 글 ' + localEntries.length + '개');
+          if (editCount) bits.push('영구 보관 수정본 ' + editCount + '개');
+          if (hiddenCount) bits.push('숨김 ' + hiddenCount + '개');
+          setNote(bits.join(' · ') + '를 JSON 파일로 내보냈습니다.');
         });
       }
 
@@ -3870,13 +4095,14 @@
               return;
             }
             var incoming = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
-            if (!incoming) { setNote('백업 파일 형식이 올바르지 않습니다.', true); return; }
+            var incomingOverrides = (parsed && !Array.isArray(parsed) && parsed.overrides && typeof parsed.overrides === 'object') ? parsed.overrides : null;
+            if (!incoming && !incomingOverrides) { setNote('백업 파일 형식이 올바르지 않습니다.', true); return; }
 
             var map = {};
             var order = localEntries.slice();
             localEntries.forEach(function (e) { map[e.id] = e; });
             var added = 0, updated = 0, skipped = 0;
-            incoming.forEach(function (raw, i) {
+            (incoming || []).forEach(function (raw, i) {
               var e = normalizeLocalEntry(raw, 'import-' + Date.now().toString(36) + '-' + i);
               if (!e) { skipped += 1; return; }
               if (map[e.id]) {
@@ -3888,16 +4114,55 @@
               }
               map[e.id] = e;
             });
-            if (!added && !updated) { setNote('불러올 수 있는 기록이 없었습니다.', true); return; }
 
-            var res = persistLocal(order);
-            if (!res.ok) {
-              setNote(res.quota ? '저장 공간이 부족해 백업을 불러오지 못했습니다. 사진이 큰 기록은 나누어 불러와 보세요.' : '백업을 저장하지 못했습니다.', true);
-              return;
+            var nextOverrides = { edits: {}, hidden: overrides.hidden.slice() };
+            Object.keys(overrides.edits).forEach(function (k) { nextOverrides.edits[k] = overrides.edits[k]; });
+            var editCount = 0, hiddenCount = 0;
+            if (incomingOverrides) {
+              var inEdits = incomingOverrides.edits && typeof incomingOverrides.edits === 'object' ? incomingOverrides.edits : {};
+              Object.keys(inEdits).forEach(function (id) {
+                if (!isPlainKey(id)) return;
+                var ed = normalizeOverrideEdit(inEdits[id]);
+                if (!ed) return;
+                nextOverrides.edits[id] = ed;
+                editCount += 1;
+              });
+              if (Array.isArray(incomingOverrides.hidden)) {
+                incomingOverrides.hidden.forEach(function (id) {
+                  if (!isPlainKey(id)) return;
+                  if (nextOverrides.hidden.indexOf(id) === -1) { nextOverrides.hidden.push(id); hiddenCount += 1; }
+                });
+              }
             }
-            localEntries = order;
+
+            if (!added && !updated && !editCount && !hiddenCount) { setNote('불러올 수 있는 기록이 없었습니다.', true); return; }
+
+            if (added || updated) {
+              var res = persistLocal(order);
+              if (!res.ok) {
+                setNote(res.quota ? '저장 공간이 부족해 백업을 불러오지 못했습니다. 사진이 큰 기록은 나누어 불러와 보세요.' : '백업을 저장하지 못했습니다.', true);
+                return;
+              }
+              localEntries = order;
+            }
+            if (editCount || hiddenCount) {
+              var prevOverrides = overrides;
+              overrides = nextOverrides;
+              var ores = persistOverrides();
+              if (!ores.ok) {
+                overrides = prevOverrides;
+                render();
+                setNote('영구 보관 수정본을 저장하지 못했습니다. 저장 공간을 확인해 주세요.', true);
+                return;
+              }
+              rebuildGithubEntries();
+            }
             render();
-            setNote('백업에서 ' + (added + updated) + '개의 글을 불러왔습니다. (새 글 ' + added + '개' + (updated ? ', 덮어쓴 글 ' + updated + '개' : '') + (skipped ? ', 건너뜀 ' + skipped + '개' : '') + ')');
+            var bits = [];
+            if (added || updated) bits.push('글 ' + (added + updated) + '개(새 글 ' + added + '개' + (updated ? ', 덮어쓴 글 ' + updated + '개' : '') + (skipped ? ', 건너뜀 ' + skipped + '개' : '') + ')');
+            if (editCount) bits.push('영구 보관 수정본 ' + editCount + '개');
+            if (hiddenCount) bits.push('숨김 ' + hiddenCount + '개');
+            setNote('백업에서 ' + bits.join(', ') + '를 불러왔습니다.');
           };
           reader.readAsText(file);
         });
@@ -3907,13 +4172,15 @@
 
       function setGithubEntries(data) {
         var list = data && Array.isArray(data.entries) ? data.entries : [];
-        githubEntries = [];
+        githubBase = [];
         list.forEach(function (raw, i) {
           var e = normalizeGithubEntry(raw, i);
-          if (e) githubEntries.push(e);
+          if (e) githubBase.push(e);
         });
+        rebuildGithubEntries();
       }
 
+      overrides = loadOverrides();
       localEntries = loadLocalJournal();
       setGithubEntries(FALLBACK_JOURNAL);
       render();
