@@ -4828,6 +4828,8 @@
       var OFF_KEY = 'kwansoo_bgm_off_v1';
       var userMuted = false;
       try { userMuted = window.localStorage.getItem(OFF_KEY) === '1'; } catch (err) { userMuted = false; }
+      // Set only when the music was playing and the page/tab lost focus, so we can resume on return.
+      var pausedByHidden = false;
 
       audio.volume = 0.35;
       audio.loop = true;
@@ -4864,6 +4866,7 @@
         disarm();
         if (userMuted || !isOpen()) return;
         if (ev && ev.target && btn.contains(ev.target)) return;
+        pausedByHidden = false;
         startPlay();
       }
       function arm() {
@@ -4886,7 +4889,61 @@
         }
       }
 
+      // Pause when the tab/app is hidden or the user leaves for another page.
+      // Remember it only if the music was actually playing and the user had not muted it.
+      function pauseForLeaving() {
+        if (!audio.paused && !userMuted && isOpen()) pausedByHidden = true;
+        try { audio.pause(); } catch (err) {}
+      }
+
+      function resumeIfPausedByHidden() {
+        if (!pausedByHidden) return;
+        pausedByHidden = false;
+        if (userMuted || !isOpen()) return;
+        startPlay();
+      }
+
+      // Switching tabs, switching apps, locking the screen, etc.
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          pauseForLeaving();
+        } else {
+          resumeIfPausedByHidden();
+        }
+      });
+
+      // Leaving the page in the same tab (navigation, back, closing the window/tab).
+      window.addEventListener('pagehide', function () {
+        pausedByHidden = false;
+        try { audio.pause(); } catch (err) {}
+      });
+
+      // Opening an external page/tab (target="_blank" or another domain): pause right on click,
+      // before mobile in-app browsers fire visibilitychange. Internal anchors (#about, #journal…) keep playing.
+      document.addEventListener('click', function (ev) {
+        var node = ev.target;
+        var link = null;
+        while (node && node.nodeType === 1 && node !== document.documentElement) {
+          if (node.tagName === 'A') { link = node; break; }
+          node = node.parentNode;
+        }
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return;
+        if (href.toLowerCase().indexOf('javascript:') === 0) return;
+        var opensBlank = (link.getAttribute('target') || '').toLowerCase() === '_blank';
+        var isExternal = false;
+        try {
+          var url = new URL(link.href, window.location.href);
+          isExternal = url.origin !== window.location.origin || url.pathname !== window.location.pathname || url.search !== window.location.search || url.hash !== window.location.hash;
+        } catch (err) { isExternal = opensBlank; }
+        if (!opensBlank && !isExternal) return;
+        disarm();
+        pauseForLeaving();
+      }, true);
+
       btn.addEventListener('click', function () {
+        pausedByHidden = false;
         if (audio.paused) {
           disarm();
           saveMuted(false);
@@ -4917,6 +4974,7 @@
       if (relockBtn) {
         relockBtn.addEventListener('click', function () {
           disarm();
+          pausedByHidden = false;
           try { audio.pause(); } catch (err) {}
         });
       }
@@ -4924,6 +4982,7 @@
       // Called by the lock screen right after a successful unlock (inside the user's click).
       window.kwansooBgmUnlock = function () {
         disarm();
+        pausedByHidden = false;
         startPlay();
       };
 
