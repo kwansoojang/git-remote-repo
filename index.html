@@ -1172,12 +1172,7 @@
     /* ---------- Daily Journal (일상 기록) ---------- */
     .journal-anchor { display: block; height: 0; overflow: hidden; }
 
-    .journal-head { margin-bottom: 10px; }
-
-    .journal-intro {
-      margin: 0 0 22px;
-      max-width: 780px;
-    }
+    .journal-head { margin-bottom: 22px; }
 
     .journal-write-btn { flex: none; }
 
@@ -2098,7 +2093,7 @@
       .archive-note { margin-bottom: 20px; }
       .archive-note .dot-sep { display: none; }
       .note-meta { margin-left: 0; }
-      .journal-intro { margin-bottom: 16px; }
+      .journal-head { margin-bottom: 18px; }
       .journal-toolbar { gap: 10px; margin-bottom: 22px; }
       .journal-months {
         flex-wrap: nowrap;
@@ -2238,17 +2233,12 @@
       <div class="container">
         <div class="section-head journal-head">
           <div class="section-heading">
-            <p class="eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>DAILY JOURNAL
-            </p>
             <h2 class="section-title" id="archive-title">일상 기록</h2>
           </div>
           <button type="button" class="btn btn-primary journal-write-btn" id="journal-write-open">
             <span aria-hidden="true">+</span>&nbsp;기록 쓰기
           </button>
         </div>
-        <p class="archive-note journal-intro">특별한 하루와 사진 1~2장을 월별로 모아 둡니다. 웹에서 직접 쓰시면 이 기기에 저장되고, 비서님께 보내 주시면 모든 기기에서 보이도록 영구 보관됩니다. <span class="note-meta"><span class="dot-sep" aria-hidden="true">·</span> <span id="result-count" aria-live="polite"></span></span></p>
-
         <div class="journal-toolbar">
           <div class="filter journal-months" id="journal-months" role="group" aria-label="월별 필터"></div>
           <div class="sort-toggle" role="group" aria-label="정렬 순서">
@@ -3051,14 +3041,6 @@
       var FALLBACK_JOURNAL = {
         updated: '2026-12-31',
         entries: [
-          {
-            id: 'entry-20261231-sample',
-            date: '2026-12-31',
-            title: '개인 홈페이지 첫 화면 단장',
-            body: '가족 여행 사진으로 첫 화면 슬라이드쇼를 만들고, 일상 기록장을 열었습니다. 새해에는 등산·골프·여행 이야기를 이곳에 차분히 모아 보려 합니다.',
-            photos: [],
-            source: 'github'
-          },
           {
             id: 'entry-20261231-gwanggyosan',
             date: '2026-12-31',
