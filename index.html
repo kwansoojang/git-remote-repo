@@ -101,22 +101,40 @@
     .brand-dot { color: var(--gold); margin-left: 1px; }
 
     /* ---------- English ---------- */
-    .english { padding: 0 0 clamp(56px, 7vw, 88px); }
+    .english {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(60px, 7.5vw, 108px) 0 clamp(56px, 7vw, 88px);
+      background-color: var(--paper);
+    }
 
-    .english-intro {
-      margin: 14px 0 0;
-      max-width: 640px;
-      font-size: 0.98rem;
-      line-height: 1.85;
-      color: var(--muted);
-      word-break: keep-all;
+    .english::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: clamp(440px, 46vw, 860px);
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(180deg, var(--paper) 0%, rgba(248, 247, 244, 0.84) 8%, rgba(248, 247, 244, 0.36) 22%, rgba(248, 247, 244, 0.26) 46%, rgba(248, 247, 244, 0.46) 70%, rgba(248, 247, 244, 0.88) 92%, var(--paper) 100%),
+        url('assets/english/english-bg.jpg');
+      background-repeat: no-repeat, no-repeat;
+      background-size: cover, cover;
+      background-position: center top, center 46%;
+    }
+
+    .english .section-title {
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75), 0 0 22px rgba(255, 255, 255, 0.65);
     }
 
     .english-links {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin: 28px 0 0;
+      margin: 24px 0 0;
     }
 
     .english-link {
@@ -126,10 +144,12 @@
       justify-content: space-between;
       gap: 18px;
       padding: 24px 26px;
-      background: var(--card);
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 18px;
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 18px 36px -24px rgba(20, 40, 32, 0.38);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
       color: var(--ink);
       text-decoration: none;
       overflow: hidden;
@@ -148,8 +168,8 @@
 
     .english-link:hover {
       transform: translateY(-2px);
-      border-color: #DCD6C8;
-      box-shadow: 0 18px 36px -24px rgba(31, 36, 33, 0.38);
+      border-color: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 22px 40px -24px rgba(20, 40, 32, 0.46);
     }
 
     .english-link-name {
@@ -197,10 +217,12 @@
       position: relative;
       margin-top: 28px;
       padding: clamp(24px, 3.4vw, 38px);
-      background: var(--card);
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       border-radius: 22px;
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 18px 36px -26px rgba(20, 40, 32, 0.4);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
       overflow: hidden;
     }
 
@@ -407,62 +429,110 @@
       50% { opacity: 1; }
     }
 
-    .vocab-past {
-      margin-top: 18px;
-      padding-top: 14px;
+    .vocab-days {
+      margin-top: 22px;
+      padding-top: 16px;
       border-top: 1px solid var(--line-soft);
     }
 
-    .vocab-past summary {
-      display: inline-flex;
+    .vocab-days-head {
+      display: flex;
       align-items: center;
       gap: 8px;
-      padding: 4px 2px;
-      list-style: none;
-      cursor: pointer;
-      font-size: 0.9rem;
+      margin: 0 0 12px;
+      font-size: 0.84rem;
       font-weight: 600;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
       color: var(--forest);
       line-height: 1.5;
     }
 
-    .vocab-past summary::-webkit-details-marker { display: none; }
-
-    .vocab-past summary::after {
+    .vocab-days-head::before {
       content: "";
-      width: 7px;
-      height: 7px;
-      border-right: 1.6px solid currentColor;
-      border-bottom: 1.6px solid currentColor;
-      transform: rotate(45deg) translateY(-2px);
-      transition: transform 0.2s ease;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex: none;
     }
 
-    .vocab-past[open] summary::after { transform: rotate(225deg) translateY(-2px); }
-
-    .vocab-past-count {
+    .vocab-days-count {
       font-weight: 500;
       color: var(--muted-2);
       font-variant-numeric: tabular-nums;
     }
 
-    .vocab-past-list {
+    .vocab-days-list {
       display: grid;
-      gap: 18px;
-      margin-top: 14px;
-      max-height: 440px;
-      overflow-y: auto;
-      padding-right: 6px;
+      gap: 10px;
     }
 
-    .vocab-past-day-title {
-      margin: 0 0 8px;
-      font-size: 0.82rem;
+    .vocab-day {
+      background: rgba(250, 248, 243, 0.92);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vocab-day:hover { border-color: rgba(47, 93, 80, 0.22); }
+
+    .vocab-day[open] {
+      background: #FCFBF8;
+      border-color: rgba(47, 93, 80, 0.24);
+      box-shadow: 0 14px 30px -26px rgba(20, 40, 32, 0.5);
+    }
+
+    .vocab-day summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 18px;
+      list-style: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.01em;
+      color: var(--forest);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vocab-day summary::-webkit-details-marker { display: none; }
+    .vocab-day summary:hover .vocab-day-date { color: var(--forest-deep); }
+    .vocab-day summary:focus-visible { outline: 2px solid var(--forest); outline-offset: -2px; border-radius: 14px; }
+
+    .vocab-day summary::after {
+      content: "";
+      margin-left: auto;
+      width: 7px;
+      height: 7px;
+      border-right: 1.6px solid currentColor;
+      border-bottom: 1.6px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.22s ease;
+      flex: none;
+    }
+
+    .vocab-day[open] summary::after { transform: rotate(225deg) translateY(-2px); }
+
+    .vocab-day-date { transition: color 0.18s ease; }
+
+    .vocab-day-sep { color: var(--gold); }
+
+    .vocab-day-count {
+      font-weight: 500;
       color: var(--muted-2);
       font-variant-numeric: tabular-nums;
+    }
+
+    .vocab-day-body { padding: 0 14px 14px; }
+
+    .vocab-day[open] .vocab-day-body { animation: vocabDayIn 0.26s ease; }
+
+    @keyframes vocabDayIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: none; }
     }
 
     .vocab-empty {
@@ -2329,13 +2399,8 @@
     <section class="english" id="english" aria-labelledby="english-title">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            ENGLISH <span class="eyebrow-sep" aria-hidden="true">·</span> DAILY STUDY
-          </p>
           <h2 class="section-title" id="english-title">영어</h2>
         </div>
-        <p class="english-intro">매일 조금씩 듣고 읽는 영어 공간입니다. 아래에서 TED와 CNN으로 바로 이동할 수 있습니다.</p>
 
         <div class="english-links">
           <a class="english-link" href="https://www.ted.com/talks" target="_blank" rel="noopener noreferrer" aria-label="TED 강연 페이지 (새 창에서 열기)">
@@ -2410,10 +2475,10 @@
             </div>
           </section>
 
-          <details class="vocab-past" id="vocab-past">
-            <summary>이전 단어 보기 <span class="vocab-past-count" id="vocab-past-count"></span></summary>
-            <div class="vocab-past-list" id="vocab-history"></div>
-          </details>
+          <div class="vocab-days" id="vocab-days">
+            <p class="vocab-days-head">지난 날 단어 <span class="vocab-days-count" id="vocab-past-count"></span></p>
+            <div class="vocab-days-list" id="vocab-history" aria-live="polite"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -2819,24 +2884,38 @@
           if (past.length === 0) {
             var empty = document.createElement('p');
             empty.className = 'vocab-empty';
-            empty.textContent = '아직 이전 날짜의 단어가 없습니다. 내일부터 새로운 단어가 쌓입니다.';
+            empty.textContent = '아직 지난 날의 단어가 없습니다. 내일부터 새로운 단어가 날짜별로 접혀서 쌓입니다.';
             historyEl.appendChild(empty);
           } else {
             past.forEach(function (entry) {
-              var dayBlock = document.createElement('div');
-              dayBlock.className = 'vocab-past-day';
+              var day = document.createElement('details');
+              day.className = 'vocab-day';
 
-              var title = document.createElement('p');
-              title.className = 'vocab-past-day-title';
-              title.textContent = formatVocabDate(entry.date);
-              dayBlock.appendChild(title);
+              var summary = document.createElement('summary');
+              var dateSpan = document.createElement('span');
+              dateSpan.className = 'vocab-day-date';
+              dateSpan.textContent = formatVocabDate(entry.date);
+              summary.appendChild(dateSpan);
+              var sep = document.createElement('span');
+              sep.className = 'vocab-day-sep';
+              sep.setAttribute('aria-hidden', 'true');
+              sep.textContent = '·';
+              summary.appendChild(sep);
+              var cnt = document.createElement('span');
+              cnt.className = 'vocab-day-count';
+              cnt.textContent = entry.words.length + '단어';
+              summary.appendChild(cnt);
+              day.appendChild(summary);
 
+              var body = document.createElement('div');
+              body.className = 'vocab-day-body';
               var list = document.createElement('ul');
               list.className = 'vocab-list';
               entry.words.forEach(function (w) { list.appendChild(buildWordItem(w)); });
-              dayBlock.appendChild(list);
+              body.appendChild(list);
+              day.appendChild(body);
 
-              historyEl.appendChild(dayBlock);
+              historyEl.appendChild(day);
             });
           }
         }
@@ -3174,6 +3253,7 @@
       var localEntries = [];
       var overrides = { edits: {}, hidden: [] };
       var activeMonth = 'all';
+      var userPickedMonth = false;
       var sortOrder = 'desc';
       var draftPhotos = [];
       var currentViewId = null;
@@ -3504,7 +3584,14 @@
 
       function renderMonths(months) {
         if (!monthsEl) return;
-        if (activeMonth !== 'all' && months.indexOf(activeMonth) === -1) activeMonth = 'all';
+        if (!months.length) {
+          activeMonth = 'all';
+        } else if (!userPickedMonth) {
+          // 첫 로드(또는 새로운 글이 반영되기 전)에는 가장 최근 달을 기본 선택
+          activeMonth = months[0];
+        } else if (activeMonth !== 'all' && months.indexOf(activeMonth) === -1) {
+          activeMonth = 'all';
+        }
         monthsEl.textContent = '';
         var items = [{ key: 'all', label: '전체' }].concat(months.map(function (m) {
           return { key: m, label: formatMonthLabel(m) };
@@ -3935,7 +4022,7 @@
             }
             rebuildGithubEntries();
             var gMonth = monthKey(date);
-            if (activeMonth !== 'all' && activeMonth !== gMonth) activeMonth = gMonth;
+            if (activeMonth !== 'all' && activeMonth !== gMonth) { activeMonth = gMonth; userPickedMonth = true; }
             writeModal.hidden = true;
             resetWriteForm();
             syncBodyLock();
@@ -3989,7 +4076,7 @@
 
         localEntries = next;
         var month = monthKey(savedEntry.date);
-        if (activeMonth !== 'all' && activeMonth !== month) activeMonth = month;
+        if (activeMonth !== 'all' && activeMonth !== month) { activeMonth = month; userPickedMonth = true; }
 
         var wasEdit = !!editId;
         writeModal.hidden = true;
@@ -4019,6 +4106,7 @@
           var btn = ev.target && ev.target.closest ? ev.target.closest('.filter-btn') : null;
           if (!btn || !btn.dataset.month) return;
           activeMonth = btn.dataset.month;
+          userPickedMonth = true;
           render();
         });
       }
