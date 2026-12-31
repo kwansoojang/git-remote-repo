@@ -1,6 +1,85 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "entries": [
+    {
+      "date": "2027-01-01",
+      "source": {
+        "title": "Wall Street just had its worst year since 2022. But there were plenty of market winners in 2026",
+        "url": "https://edition.cnn.com/2026/12/31/investing/us-stock-market-2026"
+      },
+      "words": [
+        {
+          "word": "clinch",
+          "phonetic": "/klɪntʃ/",
+          "pos": "동사",
+          "meaning": "(승리·기록 등을) 확정짓다, 따내다",
+          "example": "The team clinched the championship title with one game left to play."
+        },
+        {
+          "word": "turmoil",
+          "phonetic": "/ˈtɜːrmɔɪl/",
+          "pos": "명사",
+          "meaning": "혼란, 격동, 소동",
+          "example": "The unexpected policy change threw the financial markets into turmoil."
+        },
+        {
+          "word": "bevy",
+          "phonetic": "/ˈbevi/",
+          "pos": "명사",
+          "meaning": "많은 무리, (여러 가지의) 다수",
+          "example": "The new regulation brought a bevy of questions from small business owners."
+        },
+        {
+          "word": "epitomize",
+          "phonetic": "/ɪˈpɪtəmaɪz/",
+          "pos": "동사",
+          "meaning": "~의 전형이다, 완벽하게 보여 주다",
+          "example": "Her calm leadership during the crisis epitomized true professionalism."
+        },
+        {
+          "word": "underpin",
+          "phonetic": "/ˌʌndərˈpɪn/",
+          "pos": "동사",
+          "meaning": "떠받치다, 기반이 되다",
+          "example": "Strong exports continue to underpin the country's economic growth."
+        },
+        {
+          "word": "exacerbate",
+          "phonetic": "/ɪɡˈzæsərbeɪt/",
+          "pos": "동사",
+          "meaning": "악화시키다, 심화시키다",
+          "example": "Heavy rainfall exacerbated the flooding in the low-lying neighborhoods."
+        },
+        {
+          "word": "outlier",
+          "phonetic": "/ˈaʊtlaɪər/",
+          "pos": "명사",
+          "meaning": "이례적인 것, 예외적 존재",
+          "example": "While most stores saw falling sales, the downtown branch was a clear outlier."
+        },
+        {
+          "word": "bout",
+          "phonetic": "/baʊt/",
+          "pos": "명사",
+          "meaning": "(짧고 강렬한) 한바탕, 기간",
+          "example": "After a brief bout of nervousness, investors returned to the market."
+        },
+        {
+          "word": "enthralled",
+          "phonetic": "/ɪnˈθrɔːld/",
+          "pos": "형용사",
+          "meaning": "매료된, 마음을 빼앗긴",
+          "example": "The audience sat enthralled throughout the pianist's performance."
+        },
+        {
+          "word": "splinter",
+          "phonetic": "/ˈsplɪntər/",
+          "pos": "동사",
+          "meaning": "(여러 갈래로) 갈라지다, 쪼개지다",
+          "example": "The committee splintered into rival groups over the proposed budget."
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "source": {
