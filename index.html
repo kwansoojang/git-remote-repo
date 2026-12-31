@@ -3236,7 +3236,8 @@
           title: typeof raw.title === 'string' ? raw.title : '',
           body: typeof raw.body === 'string' ? raw.body : '',
           photos: cleanPhotos(raw.photos),
-          source: 'github'
+          source: 'github',
+          order: index
         };
       }
 
@@ -3364,7 +3365,8 @@
               photos: ed.photos.slice(0, MAX_PHOTOS),
               source: 'github',
               edited: true,
-              updatedAt: ed.updatedAt
+              updatedAt: ed.updatedAt,
+              order: e.order
             });
           } else {
             out.push(e);
@@ -3391,6 +3393,9 @@
         return list.slice().sort(function (a, b) {
           var d = String(a.date).localeCompare(String(b.date));
           if (d === 0) d = String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
+          if (d === 0 && typeof a.order === 'number' && typeof b.order === 'number' && a.order !== b.order) {
+            d = a.order < b.order ? 1 : -1;
+          }
           if (d === 0) d = String(a.id).localeCompare(String(b.id));
           return order === 'asc' ? d : -d;
         });
