@@ -1172,6 +1172,23 @@
     /* ---------- Daily Journal (일상 기록) ---------- */
     .journal-anchor { display: block; height: 0; overflow: hidden; }
 
+    .journal {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(60px, 7.5vw, 108px) 0 clamp(56px, 7vw, 88px);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(180deg, var(--paper) 0%, rgba(248, 247, 244, 0.86) 6%, rgba(248, 247, 244, 0.62) 18%, rgba(248, 247, 244, 0.56) 42%, rgba(248, 247, 244, 0.56) 68%, rgba(248, 247, 244, 0.66) 82%, rgba(248, 247, 244, 0.86) 93%, var(--paper) 100%),
+        url('assets/journal/journal-bg.jpg');
+      background-repeat: no-repeat, no-repeat;
+      background-size: cover, cover;
+      background-position: center top, center 46%;
+    }
+
+    .journal .section-title {
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 22px rgba(255, 255, 255, 0.6);
+    }
+
     .journal-head { margin-bottom: 22px; }
 
     .journal-write-btn { flex: none; }
@@ -1187,6 +1204,20 @@
 
     .journal-months { max-width: 100%; }
     .journal-months .filter-btn { padding: 7px 15px; font-size: 0.84rem; }
+
+    .journal .filter,
+    .journal .sort-toggle {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(255, 255, 255, 0.85);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 22px -18px rgba(20, 40, 32, 0.45);
+    }
+
+    .journal .sort-toggle .sort-btn.is-active {
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px -2px rgba(31, 36, 33, 0.25);
+    }
 
     .sort-toggle {
       display: inline-flex;
@@ -1246,8 +1277,10 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: var(--line);
+      background: rgba(47, 93, 80, 0.2);
     }
+
+    .journal-month-heading { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65); }
 
     .journal-month-count {
       font-family: var(--font-sans);
@@ -1268,10 +1301,12 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      background: var(--card);
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: 18px;
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 1px 2px rgba(31, 36, 33, 0.05), 0 16px 34px -22px rgba(20, 40, 32, 0.36);
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
@@ -1279,8 +1314,8 @@
 
     .journal-card:hover {
       transform: translateY(-3px);
-      border-color: #DCD6C8;
-      box-shadow: 0 18px 36px -24px rgba(31, 36, 33, 0.38);
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 38px -22px rgba(20, 40, 32, 0.44);
     }
 
     .journal-card.card-enter { animation: cardIn 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
@@ -1460,7 +1495,7 @@
       gap: 6px 10px;
       margin-top: 26px;
       padding-top: 16px;
-      border-top: 1px solid var(--line-soft);
+      border-top: 1px solid rgba(47, 93, 80, 0.14);
       font-size: 0.8rem;
       color: var(--muted-2);
     }
@@ -2090,6 +2125,7 @@
       .archive-note { margin-bottom: 20px; }
       .archive-note .dot-sep { display: none; }
       .note-meta { margin-left: 0; }
+      .journal { padding: clamp(44px, 11vw, 68px) 0 clamp(48px, 10vw, 68px); background-position: center top, center 52%; }
       .journal-head { margin-bottom: 18px; }
       .journal-toolbar { gap: 10px; margin-bottom: 22px; }
       .journal-months {
