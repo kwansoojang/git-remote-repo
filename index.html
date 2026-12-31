@@ -1523,6 +1523,7 @@
     }
 
     .journal-link-btn:hover { color: var(--forest-deep); }
+    .journal-link-btn[hidden] { display: none; }
     .journal-backup.is-muted #journal-export { opacity: 0.55; }
     .journal-backup-sep { color: var(--gold); }
 
@@ -1827,6 +1828,7 @@
     }
 
     .journal-view-actions[hidden] { display: none; }
+    .journal-view-actions .btn[hidden] { display: none; }
 
     .journal-toast {
       position: fixed;
@@ -2317,6 +2319,7 @@
           <span class="journal-backup-sep" aria-hidden="true">·</span>
           <button type="button" class="journal-link-btn" id="journal-import-btn">백업 불러오기</button>
           <input type="file" id="journal-import-input" accept="application/json,.json" hidden />
+          <button type="button" class="journal-link-btn" id="journal-unhide-btn" hidden></button>
           <span class="journal-backup-note" id="journal-storage-note" role="status"></span>
         </div>
       </div>
@@ -2541,6 +2544,7 @@
       <div class="journal-view-body" id="journal-view-body"></div>
       <div class="journal-view-photos" id="journal-view-photos"></div>
       <div class="journal-view-actions" id="journal-view-actions" hidden>
+        <button type="button" class="btn btn-subtle" id="journal-view-revert" hidden>원본으로 되돌리기</button>
         <button type="button" class="btn btn-subtle" id="journal-view-edit">수정</button>
         <button type="button" class="btn btn-subtle" id="journal-view-delete">삭제</button>
       </div>
@@ -3126,6 +3130,7 @@
       var exportBtn = document.getElementById('journal-export');
       var importBtn = document.getElementById('journal-import-btn');
       var importInput = document.getElementById('journal-import-input');
+      var unhideBtn = document.getElementById('journal-unhide-btn');
       var writeOpenBtn = document.getElementById('journal-write-open');
 
       var writeModal = document.getElementById('journal-write-modal');
@@ -3149,6 +3154,7 @@
       var viewBody = document.getElementById('journal-view-body');
       var viewPhotos = document.getElementById('journal-view-photos');
       var viewActions = document.getElementById('journal-view-actions');
+      var viewRevert = document.getElementById('journal-view-revert');
       var viewEdit = document.getElementById('journal-view-edit');
       var viewDelete = document.getElementById('journal-view-delete');
       var toastEl = document.getElementById('journal-toast');
@@ -3319,7 +3325,8 @@
 
       function persistOverrides() {
         try {
-          window.localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+          if (!hasOverrides()) window.localStorage.removeItem(OVERRIDES_KEY);
+          else window.localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
           return { ok: true };
         } catch (err) {
           var name = err && err.name ? String(err.name) : '';
@@ -3593,6 +3600,10 @@
 
         if (countEl) countEl.textContent = filtered.length + '개의 기록';
         if (backupEl) backupEl.classList.toggle('is-muted', localEntries.length === 0 && !hasOverrides());
+        if (unhideBtn) {
+          unhideBtn.hidden = overrides.hidden.length === 0;
+          unhideBtn.textContent = '숨긴 글 되돌리기 (' + overrides.hidden.length + ')';
+        }
         updateStorageNote();
       }
 
@@ -3788,6 +3799,7 @@
           viewPhotos.appendChild(img);
         });
 
+        if (viewRevert) viewRevert.hidden = !(entry.source === 'github' && entry.edited);
         viewActions.hidden = false;
         viewModal.hidden = false;
         syncBodyLock();
@@ -4030,6 +4042,47 @@
         viewDelete.addEventListener('click', function () {
           var id = currentViewId;
           if (id) deleteEntry(id);
+        });
+      }
+
+      if (viewRevert) {
+        viewRevert.addEventListener('click', function () {
+          var id = currentViewId;
+          if (!id || !Object.prototype.hasOwnProperty.call(overrides.edits, id)) return;
+          var ok = window.confirm('이 기기에 저장한 수정본을 지우고 영구 보관 원본으로 되돌릴까요?');
+          if (!ok) return;
+          var prevEdit = overrides.edits[id];
+          delete overrides.edits[id];
+          var res = persistOverrides();
+          if (!res.ok) {
+            overrides.edits[id] = prevEdit;
+            setNote('되돌리지 못했습니다. 다시 시도해 주세요.', true);
+            return;
+          }
+          rebuildGithubEntries();
+          closeView();
+          render(id);
+          showToast('이 기기의 수정본을 지우고 영구 보관 원본으로 되돌렸어요.');
+        });
+      }
+
+      if (unhideBtn) {
+        unhideBtn.addEventListener('click', function () {
+          var n = overrides.hidden.length;
+          if (!n) return;
+          var ok = window.confirm('이 기기에서 숨긴 영구 보관 글 ' + n + '개를 다시 표시할까요?');
+          if (!ok) return;
+          var prevHidden = overrides.hidden;
+          overrides.hidden = [];
+          var res = persistOverrides();
+          if (!res.ok) {
+            overrides.hidden = prevHidden;
+            setNote('되돌리지 못했습니다. 다시 시도해 주세요.', true);
+            return;
+          }
+          rebuildGithubEntries();
+          render();
+          showToast('숨긴 영구 보관 글 ' + n + '개를 다시 표시했어요.');
         });
       }
 
