@@ -2884,7 +2884,7 @@
     </div>
   </footer>
 
-  <!-- Background music (opt-in; starts paused) -->
+  <!-- Background music (default ON; starts on unlock / first gesture) -->
   <button type="button" class="bgm-toggle" id="bgm-toggle" aria-pressed="false" aria-label="배경음악 켜기" aria-controls="bgm-audio">
     <span class="bgm-icon" aria-hidden="true">
       <svg class="bgm-note" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 12.1V3.5l7-1.4v8.5"/><circle cx="4.5" cy="12.1" r="1.9"/><circle cx="11.5" cy="10.6" r="1.9"/></svg>
@@ -2892,7 +2892,7 @@
     </span>
     <span class="bgm-label" id="bgm-toggle-label">음악 켜기</span>
   </button>
-  <audio id="bgm-audio" loop preload="none" src="assets/audio/bgm-chanson.mp3"></audio>
+  <audio id="bgm-audio" loop preload="auto" src="assets/audio/bgm-andean.mp3"></audio>
 
   <!-- Journal: 글쓰기 / 수정 창 -->
   <div class="journal-modal" id="journal-write-modal" hidden>
@@ -4747,6 +4747,7 @@
         input.value = '';
         showMsg('');
         setOpenState(true);
+        try { if (typeof window.kwansooBgmUnlock === 'function') window.kwansooBgmUnlock(); } catch (err) {}
       }
 
       function lock() {
@@ -4817,15 +4818,23 @@
   </script>
 
   <script>
-    // Background music toggle (opt-in: never autoplays; starts paused)
+    // Background music toggle (ON by default: starts on unlock click; if blocked, on first gesture)
     (function () {
       var btn = document.getElementById('bgm-toggle');
       var audio = document.getElementById('bgm-audio');
       var label = document.getElementById('bgm-toggle-label');
       if (!btn || !audio) return;
 
+      var OFF_KEY = 'kwansoo_bgm_off_v1';
+      var userMuted = false;
+      try { userMuted = window.localStorage.getItem(OFF_KEY) === '1'; } catch (err) { userMuted = false; }
+
       audio.volume = 0.35;
       audio.loop = true;
+
+      function isOpen() {
+        return !document.documentElement.classList.contains('lock-closed');
+      }
 
       function setState(on) {
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -4833,14 +4842,64 @@
         if (label) label.textContent = on ? '음악 끄기' : '음악 켜기';
       }
 
+      function saveMuted(muted) {
+        userMuted = muted;
+        try {
+          if (muted) window.localStorage.setItem(OFF_KEY, '1');
+          else window.localStorage.removeItem(OFF_KEY);
+        } catch (err) {}
+      }
+
+      // One-shot listeners: when autoplay is blocked, start on the first user gesture.
+      var armed = false;
+      var gestureEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
+      function disarm() {
+        if (!armed) return;
+        armed = false;
+        for (var i = 0; i < gestureEvents.length; i++) {
+          document.removeEventListener(gestureEvents[i], onGesture, true);
+        }
+      }
+      function onGesture(ev) {
+        disarm();
+        if (userMuted || !isOpen()) return;
+        if (ev && ev.target && btn.contains(ev.target)) return;
+        startPlay();
+      }
+      function arm() {
+        if (armed) return;
+        armed = true;
+        for (var i = 0; i < gestureEvents.length; i++) {
+          document.addEventListener(gestureEvents[i], onGesture, true);
+        }
+      }
+
+      function startPlay() {
+        if (userMuted || !isOpen() || audio.error) return;
+        var p;
+        try { p = audio.play(); } catch (err) { setState(false); arm(); return; }
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            setState(false);
+            arm();
+          });
+        }
+      }
+
       btn.addEventListener('click', function () {
         if (audio.paused) {
-          var p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(function () { setState(false); });
+          disarm();
+          saveMuted(false);
+          if (!audio.error) {
+            var p = audio.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(function () { setState(false); });
+            }
           }
         } else {
-          audio.pause();
+          disarm();
+          saveMuted(true);
+          try { audio.pause(); } catch (err) {}
         }
       });
 
@@ -4857,11 +4916,24 @@
       var relockBtn = document.getElementById('site-lock-btn');
       if (relockBtn) {
         relockBtn.addEventListener('click', function () {
+          disarm();
           try { audio.pause(); } catch (err) {}
         });
       }
 
+      // Called by the lock screen right after a successful unlock (inside the user's click).
+      window.kwansooBgmUnlock = function () {
+        disarm();
+        startPlay();
+      };
+
       setState(false);
+
+      // Already unlocked on load (remembered device): try to play; if the browser blocks it,
+      // fall back to the first click / touch / key press.
+      if (isOpen()) {
+        startPlay();
+      }
     })();
   </script>
 </body>
