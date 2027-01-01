@@ -1,6 +1,85 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "entries": [
+    {
+      "date": "2027-01-02",
+      "source": {
+        "title": "On New Year’s Eve, Chief Justice John Roberts praises a president who held his tongue",
+        "url": "https://edition.cnn.com/2026/12/31/politics/chief-justice-john-roberts-year-end-report"
+      },
+      "words": [
+        {
+          "word": "hold one's tongue",
+          "phonetic": "/hoʊld wʌnz tʌŋ/",
+          "pos": "관용구",
+          "meaning": "말을 삼가다, 입을 다물다",
+          "example": "I wanted to argue back, but I decided to hold my tongue during the meeting."
+        },
+        {
+          "word": "roundabout",
+          "phonetic": "/ˈraʊndəbaʊt/",
+          "pos": "형용사",
+          "meaning": "에둘러 말하는, 우회적인",
+          "example": "He made his request in a roundabout way instead of asking directly."
+        },
+        {
+          "word": "rebuke",
+          "phonetic": "/rɪˈbjuːk/",
+          "pos": "명사",
+          "meaning": "질책, 꾸짖음, 강한 비판",
+          "example": "The report served as a sharp rebuke to the agency's handling of the crisis."
+        },
+        {
+          "word": "unceasing",
+          "phonetic": "/ʌnˈsiːsɪŋ/",
+          "pos": "형용사",
+          "meaning": "끊임없는, 멈추지 않는",
+          "example": "Her unceasing efforts finally led to the success of the community project."
+        },
+        {
+          "word": "replete",
+          "phonetic": "/rɪˈpliːt/",
+          "pos": "형용사",
+          "meaning": "~로 가득 찬",
+          "example": "The travel guide is replete with useful tips for first-time visitors."
+        },
+        {
+          "word": "comity",
+          "phonetic": "/ˈkɑːməti/",
+          "pos": "명사",
+          "meaning": "예의, 상호 존중, 화목",
+          "example": "The treaty aims to promote comity and cooperation between the two nations."
+        },
+        {
+          "word": "stymie",
+          "phonetic": "/ˈstaɪmi/",
+          "pos": "동사",
+          "meaning": "방해하다, 좌절시키다, 가로막다",
+          "example": "Heavy snowfall stymied rescue crews trying to reach the mountain village."
+        },
+        {
+          "word": "dismay",
+          "phonetic": "/dɪsˈmeɪ/",
+          "pos": "명사",
+          "meaning": "실망, 당혹감, 경악",
+          "example": "To the dismay of the fans, the outdoor concert was canceled due to rain."
+        },
+        {
+          "word": "quip",
+          "phonetic": "/kwɪp/",
+          "pos": "동사",
+          "meaning": "재치 있게 한마디 하다, 농담을 던지다",
+          "example": "When asked about his secret to staying young, he quipped, 'Never look in the mirror.'"
+        },
+        {
+          "word": "prerogative",
+          "phonetic": "/prɪˈrɑːɡətɪv/",
+          "pos": "명사",
+          "meaning": "특권, 고유 권한",
+          "example": "Deciding how to spend your weekend is entirely your prerogative."
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "source": {
