@@ -850,29 +850,25 @@
     .hero-frame {
       position: relative;
       width: 100%;
-      padding: clamp(10px, 2.2vw, 16px) clamp(10px, 2.2vw, 16px) 0;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      box-shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 26px 48px -32px rgba(31, 36, 33, 0.4), 0 6px 16px -12px rgba(31, 36, 33, 0.16);
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .hero-frame::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border-radius: 21px;
-      border: 1px solid rgba(176, 141, 87, 0.32);
-      pointer-events: none;
+      display: none;
     }
 
     .hero-viewport {
       position: relative;
-      overflow: hidden;
+      overflow: visible;
       height: clamp(236px, 46vw, 356px);
-      border-radius: 16px;
-      border: 1px solid var(--line-soft);
-      background: #EFECE4;
+      border-radius: 0;
+      border: 0;
+      background: transparent;
+      perspective: 1100px;
     }
 
     .hero-viewport:focus-visible {
@@ -887,31 +883,35 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(18px, 4vw, 34px) clamp(44px, 9vw, 60px);
+      padding: clamp(12px, 3vw, 24px) clamp(44px, 9vw, 60px);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      transform: rotateY(90deg) scale(0.92);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, visibility 0.7s ease;
+      pointer-events: none;
     }
 
     .hero-slide.is-active {
       opacity: 1;
       visibility: visible;
+      transform: rotateY(0deg) scale(1);
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .hero-slide.is-exit {
+      opacity: 0;
+      visibility: visible;
+      transform: rotateY(-90deg) scale(0.92);
       z-index: 1;
     }
 
-    .hero-slide-bg {
-      position: absolute;
-      inset: -14%;
-      background-position: center;
-      background-size: cover;
-      filter: blur(22px) saturate(1.08);
-      transform: scale(1.08);
-    }
-
+    .hero-slide-bg,
     .hero-slide-veil {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(248, 247, 244, 0.58), rgba(248, 247, 244, 0.76));
+      display: none;
     }
 
     .hero-slide-img {
@@ -923,11 +923,11 @@
       max-width: 100%;
       min-height: 0;
       flex: 0 0 auto;
-      padding: clamp(5px, 1.2vw, 9px);
-      background: #FFFFFF;
-      border-radius: 12px;
+      padding: 0;
+      background: transparent;
+      border-radius: 14px;
       object-fit: contain;
-      box-shadow: 0 2px 4px rgba(31, 36, 33, 0.08), 0 20px 34px -18px rgba(31, 36, 33, 0.45), 0 0 0 1px rgba(31, 36, 33, 0.06);
+      box-shadow: 0 18px 36px -16px rgba(31, 36, 33, 0.48), 0 4px 12px -6px rgba(31, 36, 33, 0.22);
     }
 
     .hero-arrow {
@@ -1261,8 +1261,6 @@
 
     .journal-head { margin-bottom: 22px; }
 
-    .journal-write-btn { flex: none; }
-
     .journal-toolbar {
       display: flex;
       align-items: center;
@@ -1270,6 +1268,43 @@
       flex-wrap: wrap;
       gap: 10px 16px;
       margin-bottom: 26px;
+    }
+
+    .journal-toolbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .journal-write-symbol {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 4px 12px -4px rgba(47, 93, 80, 0.45);
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .journal-write-symbol:hover {
+      background: var(--forest-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -4px rgba(38, 76, 66, 0.5);
+    }
+
+    .journal-write-symbol svg {
+      display: block;
+      width: 18px;
+      height: 18px;
     }
 
     .journal-months { max-width: 100%; }
@@ -2208,10 +2243,8 @@
       .nav { gap: 16px; }
       .nav-link { font-size: 0.9rem; padding: 6px 1px; }
       .hero { padding-top: 40px; padding-bottom: 40px; background-position: center top, center 45%; }
-      .hero-frame { border-radius: 20px; }
-      .hero-frame::before { border-radius: 15px; }
-      .hero-viewport { border-radius: 12px; height: clamp(228px, 58vw, 300px); }
-      .hero-slide { padding: 16px 44px; }
+      .hero-viewport { height: clamp(228px, 58vw, 300px); }
+      .hero-slide { padding: 10px 44px; }
       .hero-arrow { width: 34px; height: 34px; }
       .hero-arrow-prev { left: 8px; }
       .hero-arrow-next { right: 8px; }
@@ -2695,20 +2728,22 @@
           <div class="section-heading">
             <h2 class="section-title" id="archive-title">일상 기록</h2>
           </div>
-          <button type="button" class="btn btn-primary journal-write-btn" id="journal-write-open">
-            <span aria-hidden="true">+</span>&nbsp;기록 쓰기
-          </button>
         </div>
         <div class="journal-toolbar">
           <div class="filter journal-months" id="journal-months" role="group" aria-label="월별 필터"></div>
-          <div class="sort-toggle" role="group" aria-label="정렬 순서">
-            <button type="button" class="sort-btn is-active" data-sort="desc" aria-pressed="true">최신순</button>
-            <button type="button" class="sort-btn" data-sort="asc" aria-pressed="false">오래된순</button>
+          <div class="journal-toolbar-right">
+            <button type="button" class="journal-write-symbol" id="journal-write-open" aria-label="기록 쓰기" title="기록 쓰기">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="sort-toggle" role="group" aria-label="정렬 순서">
+              <button type="button" class="sort-btn is-active" data-sort="desc" aria-pressed="true">최신순</button>
+              <button type="button" class="sort-btn" data-sort="asc" aria-pressed="false">오래된순</button>
+            </div>
           </div>
         </div>
 
         <div class="journal-list" id="journal-list" aria-live="polite"></div>
-        <p class="journal-empty" id="journal-empty" hidden>아직 기록이 없습니다. <strong>+ 기록 쓰기</strong>로 오늘의 하루를 남겨 보세요.</p>
+        <p class="journal-empty" id="journal-empty" hidden>아직 기록이 없습니다. <strong>+ 버튼</strong>으로 오늘의 하루를 남겨 보세요.</p>
 
         <div class="journal-backup" id="journal-backup">
           <button type="button" class="journal-link-btn" id="journal-export">내 기기 글 백업(JSON)</button>
@@ -3423,6 +3458,7 @@
       var finePointer = false;
       try { finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (err) {}
       var current = 0;
+      var exitTimer = null;
       var timer = null;
       var touchTimer = null;
       var hovering = false;
@@ -3431,13 +3467,29 @@
       var keyboardNav = false;
 
       function show(index) {
-        current = ((index % slides.length) + slides.length) % slides.length;
+        var next = ((index % slides.length) + slides.length) % slides.length;
+        var prev = current;
+        var changed = next !== prev;
+        current = next;
+
+        if (exitTimer) { clearTimeout(exitTimer); exitTimer = null; }
+
         slides.forEach(function (slide, i) {
           var active = i === current;
+          var exiting = changed && i === prev;
           slide.classList.toggle('is-active', active);
+          slide.classList.toggle('is-exit', exiting);
           if (active) slide.removeAttribute('aria-hidden');
           else slide.setAttribute('aria-hidden', 'true');
         });
+
+        if (changed) {
+          exitTimer = setTimeout(function () {
+            slides.forEach(function (slide) { slide.classList.remove('is-exit'); });
+            exitTimer = null;
+          }, 720);
+        }
+
         dots.forEach(function (dot, i) {
           var active = i === current;
           dot.classList.toggle('is-active', active);
@@ -3841,13 +3893,15 @@
 
       function badgeLabel(entry) {
         if (entry.source === 'local') return '이 기기 저장';
-        return entry.edited ? '영구 보관 · 수정됨' : '영구 보관';
+        return entry.edited ? '수정됨' : '';
       }
 
       function buildBadge(entry) {
+        var label = badgeLabel(entry);
+        if (!label) return null;
         var b = document.createElement('span');
         b.className = 'journal-badge ' + badgeClass(entry);
-        b.textContent = badgeLabel(entry);
+        b.textContent = label;
         return b;
       }
 
@@ -3877,7 +3931,8 @@
           meta.appendChild(chip);
         }
         top.appendChild(meta);
-        top.appendChild(buildBadge(entry));
+        var badge = buildBadge(entry);
+        if (badge) top.appendChild(badge);
         bodyWrap.appendChild(top);
 
         var h = document.createElement('h4');
@@ -4228,8 +4283,15 @@
 
         viewDate.dateTime = entry.date;
         viewDate.textContent = formatDateDisplay(entry.date);
-        viewBadge.className = 'journal-badge ' + badgeClass(entry);
-        viewBadge.textContent = badgeLabel(entry);
+        var vLabel = badgeLabel(entry);
+        if (vLabel) {
+          viewBadge.hidden = false;
+          viewBadge.className = 'journal-badge ' + badgeClass(entry);
+          viewBadge.textContent = vLabel;
+        } else {
+          viewBadge.hidden = true;
+          viewBadge.textContent = '';
+        }
         viewTitle.textContent = entry.title || '(제목 없음)';
         viewBody.textContent = entry.body || '';
 
