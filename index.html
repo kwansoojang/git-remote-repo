@@ -142,18 +142,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      padding: 24px 26px;
+      gap: 14px;
+      padding: 12px 18px;
       background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 18px;
-      box-shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 18px 36px -24px rgba(20, 40, 32, 0.38);
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 12px 24px -20px rgba(20, 40, 32, 0.36);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       color: var(--ink);
       text-decoration: none;
       overflow: hidden;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .english-link > span:first-child {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+      min-width: 0;
     }
 
     .english-link::before {
@@ -169,24 +177,25 @@
     .english-link:hover {
       transform: translateY(-2px);
       border-color: rgba(255, 255, 255, 0.98);
-      box-shadow: 0 22px 40px -24px rgba(20, 40, 32, 0.46);
+      box-shadow: 0 18px 30px -22px rgba(20, 40, 32, 0.44);
     }
 
     .english-link-name {
-      display: block;
+      display: inline-block;
       font-family: var(--font-serif);
-      font-size: 1.4rem;
+      font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       line-height: 1.3;
       color: var(--forest);
+      white-space: nowrap;
     }
 
     .english-link-desc {
-      display: block;
-      margin-top: 4px;
-      font-size: 0.9rem;
-      line-height: 1.6;
+      display: inline-block;
+      margin-top: 0;
+      font-size: 0.86rem;
+      line-height: 1.4;
       color: var(--muted);
       word-break: keep-all;
     }
@@ -196,12 +205,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 1px solid rgba(47, 93, 80, 0.22);
       color: var(--forest);
-      font-size: 1rem;
+      font-size: 0.9rem;
       line-height: 1;
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
@@ -839,7 +848,7 @@
     }
 
     .hero-showcase {
-      max-width: 560px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -864,11 +873,11 @@
     .hero-viewport {
       position: relative;
       overflow: visible;
-      height: clamp(236px, 46vw, 356px);
+      height: clamp(236px, 42vw, 356px);
       border-radius: 0;
       border: 0;
       background: transparent;
-      perspective: 1100px;
+      perspective: 1200px;
     }
 
     .hero-viewport:focus-visible {
@@ -883,30 +892,40 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(12px, 3vw, 24px) clamp(44px, 9vw, 60px);
+      padding: clamp(12px, 2.5vw, 22px) clamp(24px, 5vw, 48px);
       opacity: 0;
       visibility: hidden;
-      transform: rotateY(90deg) scale(0.92);
+      transform: translateX(0) rotateY(0deg) scale(0.6);
       transform-style: preserve-3d;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, visibility 0.7s ease;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, visibility 0.72s ease;
       pointer-events: none;
+      z-index: 1;
     }
 
     .hero-slide.is-active {
       opacity: 1;
       visibility: visible;
-      transform: rotateY(0deg) scale(1);
-      z-index: 2;
+      transform: translateX(0) rotateY(0deg) scale(1);
+      z-index: 3;
       pointer-events: auto;
     }
 
-    .hero-slide.is-exit {
-      opacity: 0;
+    .hero-slide.is-prev {
+      opacity: 0.72;
       visibility: visible;
-      transform: rotateY(-90deg) scale(0.92);
-      z-index: 1;
+      transform: translateX(-54%) rotateY(28deg) scale(0.72);
+      z-index: 2;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .hero-slide.is-next {
+      opacity: 0.72;
+      visibility: visible;
+      transform: translateX(54%) rotateY(-28deg) scale(0.72);
+      z-index: 2;
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     .hero-slide-bg,
@@ -927,7 +946,7 @@
       background: transparent;
       border-radius: 14px;
       object-fit: contain;
-      box-shadow: 0 18px 36px -16px rgba(31, 36, 33, 0.48), 0 4px 12px -6px rgba(31, 36, 33, 0.22);
+      box-shadow: 0 20px 40px -16px rgba(31, 36, 33, 0.5), 0 4px 12px -6px rgba(31, 36, 33, 0.24);
     }
 
     .hero-arrow {
@@ -2242,9 +2261,11 @@
       .brand { font-size: 1.2rem; }
       .nav { gap: 16px; }
       .nav-link { font-size: 0.9rem; padding: 6px 1px; }
-      .hero { padding-top: 40px; padding-bottom: 40px; background-position: center top, center 45%; }
-      .hero-viewport { height: clamp(228px, 58vw, 300px); }
-      .hero-slide { padding: 10px 44px; }
+      .hero { padding-top: 40px; padding-bottom: 40px; background-position: center top, center 45%; overflow-x: clip; }
+      .hero-viewport { height: clamp(220px, 56vw, 290px); }
+      .hero-slide { padding: 8px 28px; }
+      .hero-slide.is-prev { transform: translateX(-44%) rotateY(28deg) scale(0.68); opacity: 0.55; }
+      .hero-slide.is-next { transform: translateX(44%) rotateY(-28deg) scale(0.68); opacity: 0.55; }
       .hero-arrow { width: 34px; height: 34px; }
       .hero-arrow-prev { left: 8px; }
       .hero-arrow-next { right: 8px; }
@@ -2744,15 +2765,6 @@
 
         <div class="journal-list" id="journal-list" aria-live="polite"></div>
         <p class="journal-empty" id="journal-empty" hidden>아직 기록이 없습니다. <strong>+ 버튼</strong>으로 오늘의 하루를 남겨 보세요.</p>
-
-        <div class="journal-backup" id="journal-backup">
-          <button type="button" class="journal-link-btn" id="journal-export">내 기기 글 백업(JSON)</button>
-          <span class="journal-backup-sep" aria-hidden="true">·</span>
-          <button type="button" class="journal-link-btn" id="journal-import-btn">백업 불러오기</button>
-          <input type="file" id="journal-import-input" accept="application/json,.json" hidden />
-          <button type="button" class="journal-link-btn" id="journal-unhide-btn" hidden></button>
-          <span class="journal-backup-note" id="journal-storage-note" role="status"></span>
-        </div>
       </div>
     </section>
 
@@ -2866,40 +2878,6 @@
       </div>
     </section>
 
-    <!-- Now -->
-    <section class="now" aria-labelledby="now-title">
-      <div class="container">
-        <div class="now-card">
-          <div class="now-head">
-            <div>
-              <p class="eyebrow eyebrow-light">
-                <span class="eyebrow-dot eyebrow-dot-gold" aria-hidden="true"></span>
-                NOW <span class="eyebrow-sep" aria-hidden="true">·</span> 요즘 관심사
-              </p>
-              <h2 class="section-title now-title" id="now-title">요즘 그리고 있는 것들</h2>
-            </div>
-            <p class="now-lead">계절과 함께 천천히 바뀌는 관심사입니다.</p>
-          </div>
-          <ul class="now-list">
-            <li class="now-item">
-              <span class="now-num" aria-hidden="true">01</span>
-              <h3 class="now-item-title">겨울 골프 준비</h3>
-              <p class="now-item-text">방한 장비를 챙기고, 추운 날의 스윙 감각을 짧게 메모해 둡니다.</p>
-            </li>
-            <li class="now-item">
-              <span class="now-num" aria-hidden="true">02</span>
-              <h3 class="now-item-title">새해 독서·메모</h3>
-              <p class="now-item-text">새해에 읽을 책을 고르고, 경제·기술 메모를 정리하는 중입니다.</p>
-            </li>
-            <li class="now-item">
-              <span class="now-num" aria-hidden="true">03</span>
-              <h3 class="now-item-title">매일 영어 한 문장</h3>
-              <p class="now-item-text">실생활에서 바로 쓸 수 있는 표현을 하루 하나씩 적어 봅니다.</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -3467,28 +3445,21 @@
       var keyboardNav = false;
 
       function show(index) {
-        var next = ((index % slides.length) + slides.length) % slides.length;
-        var prev = current;
-        var changed = next !== prev;
-        current = next;
-
-        if (exitTimer) { clearTimeout(exitTimer); exitTimer = null; }
+        var total = slides.length;
+        current = ((index % total) + total) % total;
+        var prevIdx = (current - 1 + total) % total;
+        var nextIdx = (current + 1) % total;
 
         slides.forEach(function (slide, i) {
           var active = i === current;
-          var exiting = changed && i === prev;
+          var isPrev = total > 1 && i === prevIdx;
+          var isNext = total > 2 && i === nextIdx;
           slide.classList.toggle('is-active', active);
-          slide.classList.toggle('is-exit', exiting);
+          slide.classList.toggle('is-prev', isPrev);
+          slide.classList.toggle('is-next', isNext);
           if (active) slide.removeAttribute('aria-hidden');
           else slide.setAttribute('aria-hidden', 'true');
         });
-
-        if (changed) {
-          exitTimer = setTimeout(function () {
-            slides.forEach(function (slide) { slide.classList.remove('is-exit'); });
-            exitTimer = null;
-          }, 720);
-        }
 
         dots.forEach(function (dot, i) {
           var active = i === current;
@@ -3521,6 +3492,13 @@
       if (nextBtn) nextBtn.addEventListener('click', function () { go(current + 1); });
       dots.forEach(function (dot, i) {
         dot.addEventListener('click', function () { go(i); });
+      });
+      slides.forEach(function (slide, i) {
+        slide.addEventListener('click', function () {
+          if (slide.classList.contains('is-prev') || slide.classList.contains('is-next')) {
+            go(i);
+          }
+        });
       });
 
       frame.addEventListener('keydown', function (event) {
