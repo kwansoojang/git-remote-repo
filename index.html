@@ -599,6 +599,65 @@
       border-radius: 16px;
     }
 
+    .my-vocab-details {
+      width: 100%;
+    }
+
+    .my-vocab-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .my-vocab-summary::-webkit-details-marker { display: none; }
+
+    .my-vocab-summary-left {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      min-width: 0;
+    }
+
+    .my-vocab-summary-count {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--muted-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .my-vocab-summary::after {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      margin-right: 4px;
+      border-right: 1.8px solid var(--forest);
+      border-bottom: 1.8px solid var(--forest);
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.22s ease;
+    }
+
+    .my-vocab-details[open] .my-vocab-summary::after {
+      transform: rotate(225deg) translateY(-2px);
+    }
+
+    .my-vocab-inner {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      animation: vocabDayIn 0.24s ease;
+    }
+
+    .my-vocab-days {
+      display: grid;
+      gap: 10px;
+    }
+
     .my-vocab-head {
       display: flex;
       align-items: flex-end;
@@ -2812,40 +2871,49 @@
           <ul class="vocab-list" id="vocab-today" aria-live="polite"></ul>
 
           <section class="my-vocab" id="my-vocab" aria-labelledby="my-vocab-title">
-            <div class="my-vocab-head">
-              <div>
-                <p class="eyebrow">
-                  <span class="eyebrow-dot" aria-hidden="true"></span>MY VOCABULARY
-                </p>
-                <h4 class="my-vocab-title" id="my-vocab-title">내가 오늘 공부한 단어</h4>
-              </div>
-              <p class="my-vocab-note">내가 입력한 단어는 이 브라우저에만 저장됩니다.</p>
-            </div>
+            <details class="my-vocab-details" id="my-vocab-details">
+              <summary class="my-vocab-summary">
+                <span class="my-vocab-summary-left">
+                  <span class="my-vocab-title" id="my-vocab-title">내가 오늘 공부한 단어</span>
+                  <span class="my-vocab-summary-count" id="my-vocab-summary-count"></span>
+                </span>
+              </summary>
+              <div class="my-vocab-inner">
+                <div class="my-vocab-head">
+                  <div>
+                    <p class="eyebrow">
+                      <span class="eyebrow-dot" aria-hidden="true"></span>MY VOCABULARY
+                    </p>
+                  </div>
+                  <p class="my-vocab-note">내가 입력한 단어는 이 브라우저에만 저장됩니다.</p>
+                </div>
 
-            <form class="my-vocab-form" id="my-vocab-form" novalidate>
-              <div class="my-vocab-field">
-                <label for="my-vocab-word">영단어 / 표현 <span class="my-vocab-req" aria-hidden="true">*</span></label>
-                <input id="my-vocab-word" name="word" type="text" lang="en" autocomplete="off" placeholder="예: resilience" required maxlength="80" />
-              </div>
-              <div class="my-vocab-field">
-                <label for="my-vocab-meaning">뜻 <span class="my-vocab-req" aria-hidden="true">*</span></label>
-                <input id="my-vocab-meaning" name="meaning" type="text" autocomplete="off" placeholder="예: 회복력, 탄력" required maxlength="120" />
-              </div>
-              <div class="my-vocab-field my-vocab-field-example">
-                <label for="my-vocab-example">예문 <span class="my-vocab-opt">(선택)</span></label>
-                <input id="my-vocab-example" name="example" type="text" lang="en" autocomplete="off" placeholder="예: She showed great resilience after the setback." maxlength="240" />
-              </div>
-              <div class="my-vocab-actions">
-                <button type="submit" class="btn btn-primary my-vocab-submit">단어 추가</button>
-                <p class="my-vocab-error" id="my-vocab-error" role="alert" hidden></p>
-              </div>
-            </form>
+                <form class="my-vocab-form" id="my-vocab-form" novalidate>
+                  <div class="my-vocab-field">
+                    <label for="my-vocab-word">영단어 / 표현 <span class="my-vocab-req" aria-hidden="true">*</span></label>
+                    <input id="my-vocab-word" name="word" type="text" lang="en" autocomplete="off" placeholder="예: resilience" required maxlength="80" />
+                  </div>
+                  <div class="my-vocab-field">
+                    <label for="my-vocab-meaning">뜻 <span class="my-vocab-req" aria-hidden="true">*</span></label>
+                    <input id="my-vocab-meaning" name="meaning" type="text" autocomplete="off" placeholder="예: 회복력, 탄력" required maxlength="120" />
+                  </div>
+                  <div class="my-vocab-field my-vocab-field-example">
+                    <label for="my-vocab-example">예문 <span class="my-vocab-opt">(선택)</span></label>
+                    <input id="my-vocab-example" name="example" type="text" lang="en" autocomplete="off" placeholder="예: She showed great resilience after the setback." maxlength="240" />
+                  </div>
+                  <div class="my-vocab-actions">
+                    <button type="submit" class="btn btn-primary my-vocab-submit">단어 추가</button>
+                    <p class="my-vocab-error" id="my-vocab-error" role="alert" hidden></p>
+                  </div>
+                </form>
 
-            <div class="my-vocab-list-wrap">
-              <p class="my-vocab-list-head">내 단어 노트 <span class="my-vocab-count" id="my-vocab-count"></span></p>
-              <ul class="vocab-list my-vocab-list" id="my-vocab-list" aria-live="polite"></ul>
-              <p class="vocab-empty my-vocab-empty" id="my-vocab-empty">아직 직접 입력한 단어가 없습니다. 오늘 공부한 단어를 위에 적어 보세요.</p>
-            </div>
+                <div class="my-vocab-list-wrap">
+                  <p class="my-vocab-list-head">내 단어 노트 <span class="my-vocab-count" id="my-vocab-count"></span></p>
+                  <div class="my-vocab-days" id="my-vocab-list" aria-live="polite"></div>
+                  <p class="vocab-empty my-vocab-empty" id="my-vocab-empty">아직 직접 입력한 단어가 없습니다. 오늘 공부한 단어를 위에 적어 보세요.</p>
+                </div>
+              </div>
+            </details>
           </section>
 
           <div class="vocab-days" id="vocab-days">
@@ -3282,7 +3350,9 @@
       var myVocabList = document.getElementById('my-vocab-list');
       var myVocabEmpty = document.getElementById('my-vocab-empty');
       var myVocabCount = document.getElementById('my-vocab-count');
+      var myVocabSummaryCount = document.getElementById('my-vocab-summary-count');
       var myVocabError = document.getElementById('my-vocab-error');
+      var myOpenDates = {};
       var myWords = [];
 
       function loadMyVocab() {
@@ -3360,10 +3430,58 @@
       function renderMyVocab() {
         if (myVocabList) {
           myVocabList.textContent = '';
-          myWords.forEach(function (w) { myVocabList.appendChild(buildMyWordItem(w)); });
+          var groups = {};
+          var order = [];
+          myWords.forEach(function (w) {
+            var key = w.added || 'unknown';
+            if (!groups[key]) { groups[key] = []; order.push(key); }
+            groups[key].push(w);
+          });
+          order.sort(function (a, b) {
+            if (a === 'unknown') return 1;
+            if (b === 'unknown') return -1;
+            return b.localeCompare(a);
+          });
+          order.forEach(function (dateKey) {
+            var day = document.createElement('details');
+            day.className = 'vocab-day';
+            if (myOpenDates[dateKey]) day.open = true;
+            day.addEventListener('toggle', function () {
+              if (day.open) myOpenDates[dateKey] = true;
+              else delete myOpenDates[dateKey];
+            });
+
+            var summary = document.createElement('summary');
+            var dateSpan = document.createElement('span');
+            dateSpan.className = 'vocab-day-date';
+            dateSpan.textContent = dateKey === 'unknown' ? '날짜 미상' : formatVocabDate(dateKey);
+            summary.appendChild(dateSpan);
+            var sep = document.createElement('span');
+            sep.className = 'vocab-day-sep';
+            sep.setAttribute('aria-hidden', 'true');
+            sep.textContent = '·';
+            summary.appendChild(sep);
+            var cnt = document.createElement('span');
+            cnt.className = 'vocab-day-count';
+            cnt.textContent = groups[dateKey].length + '단어';
+            summary.appendChild(cnt);
+            day.appendChild(summary);
+
+            var body = document.createElement('div');
+            body.className = 'vocab-day-body';
+            var list = document.createElement('ul');
+            list.className = 'vocab-list my-vocab-list';
+            groups[dateKey].forEach(function (w) { list.appendChild(buildMyWordItem(w)); });
+            body.appendChild(list);
+            day.appendChild(body);
+
+            myVocabList.appendChild(day);
+          });
         }
         if (myVocabEmpty) myVocabEmpty.hidden = myWords.length > 0;
-        if (myVocabCount) myVocabCount.textContent = myWords.length ? '(' + myWords.length + '개)' : '';
+        var countLabel = myWords.length ? '(' + myWords.length + '개)' : '';
+        if (myVocabCount) myVocabCount.textContent = countLabel;
+        if (myVocabSummaryCount) myVocabSummaryCount.textContent = myWords.length ? myWords.length + '개 저장됨 · 눌러서 펼치기' : '눌러서 펼치기';
       }
 
       if (myVocabForm) {
@@ -3383,6 +3501,8 @@
             return;
           }
 
+          var addedKey = todayYmd();
+          myOpenDates[addedKey] = true;
           myWords.unshift({
             id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
             word: word,
