@@ -590,6 +590,88 @@
 
     .vocab-source-arrow { flex: none; }
 
+    .vocab-audio {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      background: #FCFBF8;
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+    }
+
+    .vocab-audio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+
+    .vocab-audio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .vocab-speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vocab-speed-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(47, 93, 80, 0.2);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .vocab-speed-btn.is-active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .vocab-audio-player {
+      display: block;
+      width: 100%;
+      height: 36px;
+    }
+
+    .vocab-script-details {
+      margin-top: 10px;
+      border-top: 1px solid var(--line-soft);
+      padding-top: 8px;
+    }
+
+    .vocab-script-details summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--forest);
+      list-style: none;
+    }
+
+    .vocab-script-details summary::-webkit-details-marker { display: none; }
+
+    .vocab-script-text {
+      margin: 8px 0 2px;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
     /* ---------- My vocabulary ---------- */
     .my-vocab {
       margin-top: 22px;
@@ -2888,6 +2970,20 @@
               <span class="vocab-source-arrow" aria-hidden="true">↗</span>
             </a>
           </p>
+          <div class="vocab-audio" id="vocab-audio" hidden>
+            <div class="vocab-audio-top">
+              <span class="vocab-audio-label">🎧 오늘의 CNN 기사 요약 듣기</span>
+              <div class="vocab-speed-group" role="group" aria-label="재생 속도">
+                <button type="button" class="vocab-speed-btn" data-speed="0.8">0.8x</button>
+                <button type="button" class="vocab-speed-btn is-active" data-speed="1">1.0x</button>
+              </div>
+            </div>
+            <audio class="vocab-audio-player" id="vocab-audio-player" controls preload="metadata"></audio>
+            <details class="vocab-script-details" id="vocab-script-details" hidden>
+              <summary>대본 보기 (따라 읽기) ▾</summary>
+              <p class="vocab-script-text" id="vocab-script-text" lang="en"></p>
+            </details>
+          </div>
           <ul class="vocab-list" id="vocab-today" aria-live="polite"></ul>
 
           <div class="vocab-days" id="vocab-days">
@@ -2947,13 +3043,13 @@
     <!-- Calendar -->
     <section class="calendar" id="calendar" aria-labelledby="calendar-title">
       <div class="container">
-        <div class="calendar-card">
-          <div class="calendar-copy">
-            <h2 class="section-title" id="calendar-title">일정표</h2>
-          </div>
-          <div class="calendar-action">
+        <div class="section-heading">
+          <h2 class="section-title" id="calendar-title">일정표</h2>
+        </div>
+        <div class="calendar-card" style="margin-top: 18px; padding: 18px 24px;">
+          <div class="calendar-action" style="width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px;">
             <a class="btn btn-primary" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer">Google 캘린더 열기 <span class="btn-arrow" aria-hidden="true">↗</span></a>
-            <p class="calendar-hint">
+            <p class="calendar-hint" style="margin: 0;">
               <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
               로그인된 공유 계정 전용
             </p>
@@ -3295,6 +3391,47 @@
         wrap.hidden = false;
       }
 
+      function renderVocabAudio(entry) {
+        var wrap = document.getElementById('vocab-audio');
+        var player = document.getElementById('vocab-audio-player');
+        var scriptDetails = document.getElementById('vocab-script-details');
+        var scriptText = document.getElementById('vocab-script-text');
+        if (!wrap || !player) return;
+        if (!entry || !entry.audio) {
+          wrap.hidden = true;
+          return;
+        }
+        if (player.getAttribute('src') !== entry.audio) {
+          player.setAttribute('src', entry.audio);
+        }
+        if (scriptDetails && scriptText) {
+          if (entry.audioScript) {
+            scriptText.textContent = entry.audioScript;
+            scriptDetails.hidden = false;
+          } else {
+            scriptDetails.hidden = true;
+          }
+        }
+        var speedBtns = wrap.querySelectorAll('.vocab-speed-btn');
+        if (!wrap.dataset.bound) {
+          wrap.dataset.bound = '1';
+          speedBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var spd = parseFloat(btn.getAttribute('data-speed')) || 1;
+              player.playbackRate = spd;
+              speedBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+            });
+          });
+          player.addEventListener('play', function () {
+            var bgm = document.getElementById('bgm-audio');
+            if (bgm && !bgm.paused) {
+              try { bgm.pause(); } catch (err) {}
+            }
+          });
+        }
+        wrap.hidden = false;
+      }
+
       function renderVocab(data) {
         if (!data || !Array.isArray(data.entries)) return;
         var entries = data.entries
@@ -3302,6 +3439,7 @@
           .slice()
           .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
         renderVocabSource(entries.length > 0 ? (entries[0].source || data.source) : data.source);
+        renderVocabAudio(entries.length > 0 ? entries[0] : null);
         if (entries.length === 0) return;
 
         var latest = entries[0];
