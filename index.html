@@ -599,6 +599,29 @@
       border-radius: 16px;
     }
 
+    .my-vocab {
+      position: relative;
+      margin-top: 24px;
+      padding: clamp(20px, 2.8vw, 26px) clamp(24px, 3.4vw, 38px);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      box-shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 18px 36px -26px rgba(20, 40, 32, 0.4);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .my-vocab::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--forest));
+    }
+
     .my-vocab-details {
       width: 100%;
     }
@@ -2854,9 +2877,6 @@
         <div class="vocab" id="vocab" aria-labelledby="vocab-title">
           <div class="vocab-head">
             <div>
-              <p class="eyebrow">
-                <span class="eyebrow-dot" aria-hidden="true"></span>DAILY VOCABULARY
-              </p>
               <h3 class="vocab-title" id="vocab-title">오늘의 단어장</h3>
             </div>
             <p class="vocab-date" id="vocab-date">2026. 12. 30 (수)</p>
@@ -2870,57 +2890,57 @@
           </p>
           <ul class="vocab-list" id="vocab-today" aria-live="polite"></ul>
 
-          <section class="my-vocab" id="my-vocab" aria-labelledby="my-vocab-title">
-            <details class="my-vocab-details" id="my-vocab-details">
-              <summary class="my-vocab-summary">
-                <span class="my-vocab-summary-left">
-                  <span class="my-vocab-title" id="my-vocab-title">내가 오늘 공부한 단어</span>
-                  <span class="my-vocab-summary-count" id="my-vocab-summary-count"></span>
-                </span>
-              </summary>
-              <div class="my-vocab-inner">
-                <div class="my-vocab-head">
-                  <div>
-                    <p class="eyebrow">
-                      <span class="eyebrow-dot" aria-hidden="true"></span>MY VOCABULARY
-                    </p>
-                  </div>
-                  <p class="my-vocab-note">내가 입력한 단어는 이 브라우저에만 저장됩니다.</p>
-                </div>
-
-                <form class="my-vocab-form" id="my-vocab-form" novalidate>
-                  <div class="my-vocab-field">
-                    <label for="my-vocab-word">영단어 / 표현 <span class="my-vocab-req" aria-hidden="true">*</span></label>
-                    <input id="my-vocab-word" name="word" type="text" lang="en" autocomplete="off" placeholder="예: resilience" required maxlength="80" />
-                  </div>
-                  <div class="my-vocab-field">
-                    <label for="my-vocab-meaning">뜻 <span class="my-vocab-req" aria-hidden="true">*</span></label>
-                    <input id="my-vocab-meaning" name="meaning" type="text" autocomplete="off" placeholder="예: 회복력, 탄력" required maxlength="120" />
-                  </div>
-                  <div class="my-vocab-field my-vocab-field-example">
-                    <label for="my-vocab-example">예문 <span class="my-vocab-opt">(선택)</span></label>
-                    <input id="my-vocab-example" name="example" type="text" lang="en" autocomplete="off" placeholder="예: She showed great resilience after the setback." maxlength="240" />
-                  </div>
-                  <div class="my-vocab-actions">
-                    <button type="submit" class="btn btn-primary my-vocab-submit">단어 추가</button>
-                    <p class="my-vocab-error" id="my-vocab-error" role="alert" hidden></p>
-                  </div>
-                </form>
-
-                <div class="my-vocab-list-wrap">
-                  <p class="my-vocab-list-head">내 단어 노트 <span class="my-vocab-count" id="my-vocab-count"></span></p>
-                  <div class="my-vocab-days" id="my-vocab-list" aria-live="polite"></div>
-                  <p class="vocab-empty my-vocab-empty" id="my-vocab-empty">아직 직접 입력한 단어가 없습니다. 오늘 공부한 단어를 위에 적어 보세요.</p>
-                </div>
-              </div>
-            </details>
-          </section>
-
           <div class="vocab-days" id="vocab-days">
             <p class="vocab-days-head">지난 날 단어 <span class="vocab-days-count" id="vocab-past-count"></span></p>
             <div class="vocab-days-list" id="vocab-history" aria-live="polite"></div>
           </div>
         </div>
+
+        <section class="my-vocab" id="my-vocab" aria-labelledby="my-vocab-title">
+          <details class="my-vocab-details" id="my-vocab-details">
+            <summary class="my-vocab-summary">
+              <span class="my-vocab-summary-left">
+                <span class="my-vocab-title" id="my-vocab-title">나의 단어</span>
+                <span class="my-vocab-summary-count" id="my-vocab-summary-count"></span>
+              </span>
+            </summary>
+            <div class="my-vocab-inner">
+              <div class="my-vocab-head">
+                <div>
+                  <p class="eyebrow">
+                    <span class="eyebrow-dot" aria-hidden="true"></span>MY VOCABULARY
+                  </p>
+                </div>
+                <p class="my-vocab-note">내가 입력한 단어는 이 브라우저에만 저장됩니다.</p>
+              </div>
+
+              <form class="my-vocab-form" id="my-vocab-form" novalidate>
+                <div class="my-vocab-field">
+                  <label for="my-vocab-word">영단어 / 표현 <span class="my-vocab-req" aria-hidden="true">*</span></label>
+                  <input id="my-vocab-word" name="word" type="text" lang="en" autocomplete="off" placeholder="예: resilience" required maxlength="80" />
+                </div>
+                <div class="my-vocab-field">
+                  <label for="my-vocab-meaning">뜻 <span class="my-vocab-req" aria-hidden="true">*</span></label>
+                  <input id="my-vocab-meaning" name="meaning" type="text" autocomplete="off" placeholder="예: 회복력, 탄력" required maxlength="120" />
+                </div>
+                <div class="my-vocab-field my-vocab-field-example">
+                  <label for="my-vocab-example">예문 <span class="my-vocab-opt">(선택)</span></label>
+                  <input id="my-vocab-example" name="example" type="text" lang="en" autocomplete="off" placeholder="예: She showed great resilience after the setback." maxlength="240" />
+                </div>
+                <div class="my-vocab-actions">
+                  <button type="submit" class="btn btn-primary my-vocab-submit">단어 추가</button>
+                  <p class="my-vocab-error" id="my-vocab-error" role="alert" hidden></p>
+                </div>
+              </form>
+
+              <div class="my-vocab-list-wrap">
+                <p class="my-vocab-list-head">내 단어 노트 <span class="my-vocab-count" id="my-vocab-count"></span></p>
+                <div class="my-vocab-days" id="my-vocab-list" aria-live="polite"></div>
+                <p class="vocab-empty my-vocab-empty" id="my-vocab-empty">아직 직접 입력한 단어가 없습니다. 공부한 단어를 위에 적어 보세요.</p>
+              </div>
+            </div>
+          </details>
+        </section>
       </div>
     </section>
 
